@@ -196,6 +196,97 @@
       backdrop-filter: blur(6px);
     }
 
+    /* Video Showcase */
+    .video-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+      margin-bottom: 28px;
+    }
+
+    .video-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .video-header h2 {
+      font-size: 1.32rem;
+      color: var(--navy);
+    }
+
+    .video-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #e6f7f4;
+      color: var(--primary-dark);
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 5px 13px;
+      border-radius: 999px;
+    }
+
+    .video-frame {
+      position: relative;
+      width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #0b1c30;
+      box-shadow: 0 18px 36px rgba(15, 41, 66, 0.2);
+      border: 2px solid rgba(15, 118, 110, 0.22);
+      aspect-ratio: 16 / 9;
+    }
+
+    .video-frame video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .video-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .video-note {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .download-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      background: linear-gradient(135deg, var(--primary), #14b8a6);
+      color: #ffffff;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 12px;
+      box-shadow: 0 8px 18px rgba(15, 118, 110, 0.24);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .download-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(15, 118, 110, 0.32);
+    }
+
     /* Section Header */
     .section-head {
       display: flex;
@@ -374,6 +465,34 @@
       <div class="hero-meta">
         <div class="meta-chip" id="live-clock">กำลังโหลดวันเวลา...</div>
         <div class="meta-chip">🚀 อัปเดตอัตโนมัติผ่าน GitHub</div>
+      </div>
+    </section>
+
+    <section class="video-section" aria-label="วิดีโอความรู้การใช้ยาเบาหวานอย่างปลอดภัย">
+      <div class="video-header">
+        <h2>🎬 วิดีโอ: การใช้ยาเบาหวานอย่างปลอดภัยในผู้สูงอายุ</h2>
+        <span class="video-badge">Full HD 1080p • 59 วินาที</span>
+      </div>
+      <div class="video-frame">
+        <video
+          controls
+          playsinline
+          preload="metadata"
+          poster="media/video-poster.jpg"
+        >
+          <source src="media/diabetes-safety-bangkaew.mp4" type="video/mp4" />
+          เบราว์เซอร์ของคุณไม่รองรับการเล่นวิดีโอ HTML5
+        </video>
+      </div>
+      <div class="video-actions">
+        <span class="video-note">🔊 เปิดเสียงเพื่อฟังคำแนะนำจากเภสัชกร พร้อมข้อความขนาดใหญ่ชัดเจน</span>
+        <a
+          class="download-btn"
+          href="media/diabetes-safety-bangkaew.mp4"
+          download="diabetes-safety-bangkaew.mp4"
+        >
+          ⬇️ ดาวน์โหลดวิดีโอ (MP4)
+        </a>
       </div>
     </section>
 
