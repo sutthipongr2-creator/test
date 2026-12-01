@@ -1,8 +1,455 @@
 <!DOCTYPE html>
-<html>
-  <body style="font-family: sans-serif; text-align: center; margin-top: 50px;">
-    <h1>สวัสดี Vercel + GitHub! ทดสอบจากพี่พง</h1>
-    <p>นี่คือเว็บทดสอบแรกของผม</p>
-    <h1>เพิ่มเติมผ่าน github</h1>
-  </body>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>สวัสดี Vercel + GitHub | พี่พง — โรงพยาบาลบางแก้ว</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-top: #f0f9f7;
+      --bg-bottom: #e8f1fb;
+      --surface: rgba(255, 255, 255, 0.86);
+      --surface-solid: #ffffff;
+      --primary: #0f766e;
+      --primary-dark: #0d5c56;
+      --accent: #f59e0b;
+      --navy: #0f2942;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: rgba(15, 118, 110, 0.14);
+      --shadow: 0 18px 42px rgba(15, 41, 66, 0.08);
+      --font-scale: 1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Sarabun', sans-serif;
+      font-size: calc(17px * var(--font-scale));
+      line-height: 1.7;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 10%, rgba(20, 184, 166, 0.16), transparent 40%),
+        radial-gradient(circle at 88% 15%, rgba(59, 130, 246, 0.14), transparent 42%),
+        linear-gradient(160deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      min-height: 100vh;
+      padding: 24px 16px 48px;
+      transition: font-size 0.2s ease;
+    }
+
+    h1, h2, h3, .badge, button {
+      font-family: 'Prompt', sans-serif;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--primary-dark);
+      box-shadow: 0 4px 14px rgba(15, 41, 66, 0.05);
+      backdrop-filter: blur(10px);
+    }
+
+    .pulse-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+      70% { box-shadow: 0 0 0 9px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    .font-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+
+    .font-controls span {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+
+    .font-btn {
+      border: none;
+      background: #e2f5f2;
+      color: var(--primary-dark);
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 4px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.12s ease;
+    }
+
+    .font-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    /* Hero Card */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0f2942 0%, #0f5f68 62%, #148078 100%);
+      color: #ffffff;
+      border-radius: 28px;
+      padding: 42px 36px;
+      box-shadow: 0 24px 50px rgba(15, 41, 66, 0.18);
+      margin-bottom: 28px;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 214, 92, 0.25), transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 218, 102, 0.18);
+      border: 1px solid rgba(255, 218, 102, 0.45);
+      color: #fde68a;
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.75rem, 3.6vw, 2.55rem);
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+    }
+
+    .hero p {
+      font-size: 1.05em;
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 680px;
+      margin-bottom: 22px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      font-size: 0.9rem;
+      color: #ccfbf1;
+    }
+
+    .meta-chip {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 6px 14px;
+      border-radius: 12px;
+      backdrop-filter: blur(6px);
+    }
+
+    /* Section Header */
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 8px 4px 16px;
+    }
+
+    .section-head h2 {
+      font-size: 1.35rem;
+      color: var(--navy);
+    }
+
+    .section-head span {
+      font-size: 0.9rem;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-bottom: 26px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px 22px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 22px 46px rgba(15, 41, 66, 0.12);
+    }
+
+    .card-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary), #14b8a6);
+      color: #fff;
+      font-family: 'Prompt', sans-serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 18px rgba(15, 118, 110, 0.25);
+    }
+
+    .card-num.warn {
+      background: linear-gradient(135deg, #d97706, #f59e0b);
+      box-shadow: 0 8px 18px rgba(245, 158, 11, 0.28);
+    }
+
+    .card-num.alert {
+      background: linear-gradient(135deg, #dc2626, #f97316);
+      box-shadow: 0 8px 18px rgba(220, 38, 38, 0.24);
+    }
+
+    .card h3 {
+      font-size: 1.12rem;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.96em;
+    }
+
+    /* Reminder Banner */
+    .reminder {
+      background: var(--surface-solid);
+      border: 1px solid rgba(15, 118, 110, 0.22);
+      border-left: 6px solid var(--primary);
+      border-radius: 20px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+
+    .reminder h3 {
+      color: var(--navy);
+      font-size: 1.1rem;
+      margin-bottom: 4px;
+    }
+
+    .reminder p {
+      color: var(--muted);
+      font-size: 0.96em;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 24px 18px;
+      border-radius: 22px;
+      background: rgba(15, 41, 66, 0.94);
+      color: #e2e8f0;
+      box-shadow: 0 14px 32px rgba(15, 41, 66, 0.14);
+    }
+
+    .footer-gold {
+      color: #fde68a;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.92rem;
+      margin-bottom: 4px;
+    }
+
+    .footer-org {
+      font-family: 'Prompt', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .footer-hosp {
+      font-family: 'Prompt', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #6ee7b7;
+      margin-top: 2px;
+    }
+
+    .footer-sub {
+      margin-top: 12px;
+      font-size: 0.82rem;
+      color: #94a3b8;
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 30px 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="topbar">
+      <div class="status-pill">
+        <span class="pulse-dot"></span>
+        <span>ออนไลน์ผ่าน GitHub + Vercel</span>
+      </div>
+      <div class="font-controls" aria-label="ปรับขนาดตัวอักษร">
+        <span>ขนาดตัวอักษร:</span>
+        <button class="font-btn" type="button" onclick="adjustFont(-0.1)">ก-</button>
+        <button class="font-btn" type="button" onclick="resetFont()">ปกติ</button>
+        <button class="font-btn" type="button" onclick="adjustFont(0.1)">ก+</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-tag">✨ พื้นที่ทดลองและสื่อสารสุขภาพยุค AI • พี่พง</div>
+      <h1>สวัสดี Vercel + GitHub!<br />ทดสอบเว็บสื่อสารสุขภาพทันสมัย</h1>
+      <p>
+        หน้าเว็บทดสอบของพี่พงที่เชื่อมต่ออัตโนมัติระหว่าง GitHub และ Vercel
+        ออกแบบให้อ่านง่าย สบายตา รองรับทุกหน้าจอ และพร้อมต่อยอดเป็นสื่อความรู้ด้านยาสำหรับผู้สูงอายุและผู้ดูแล
+      </p>
+      <div class="hero-meta">
+        <div class="meta-chip" id="live-clock">กำลังโหลดวันเวลา...</div>
+        <div class="meta-chip">🚀 อัปเดตอัตโนมัติผ่าน GitHub</div>
+      </div>
+    </section>
+
+    <div class="section-head">
+      <h2>3 ข้อควรรู้ การใช้ยาเบาหวานอย่างปลอดภัยในผู้สูงอายุ</h2>
+      <span>อ่านง่าย • ชัดเจน • ปลอดภัย</span>
+    </div>
+
+    <section class="grid">
+      <article class="card">
+        <div class="card-num">1</div>
+        <h3>กินยาให้ตรงเวลา</h3>
+        <p>
+          รับประทานยาตามเวลาที่แพทย์และเภสัชกรแนะนำอย่างสม่ำเสมอ
+          แยกให้ชัดเจนระหว่าง <strong>ยาก่อนอาหาร</strong> และ <strong>ยาหลังอาหาร</strong>
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="card-num warn">2</div>
+        <h3>ห้ามหยุดยาหรือปรับยาเอง</h3>
+        <p>
+          ไม่หยุดยา ลดยา หรือเพิ่มขนาดยาเองเด็ดขาดแม้อาการจะดีขึ้นแล้ว
+          เพราะอาจทำให้ระดับน้ำตาลแปรปรวนและเกิดอันตรายได้
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="card-num alert">3</div>
+        <h3>ระวังอาการน้ำตาลต่ำ</h3>
+        <p>
+          หมั่นสังเกตสัญญาณเตือน เช่น <strong>มือสั่น ใจสั่น เหงื่อแตก หรือหน้ามืด</strong>
+          หากมีอาการให้รีบดูแลเบื้องต้นและแจ้งผู้ดูแลทันที
+        </p>
+      </article>
+    </section>
+
+    <section class="reminder">
+      <div>
+        <h3>💡 คำแนะนำสำคัญเมื่อไปพบแพทย์</h3>
+        <p>
+          หากลืมกินยาหรือมีอาการผิดปกติ ควรปรึกษาแพทย์หรือเภสัชกรทุกครั้ง
+          และอย่าลืม <strong>พกซองยาติดตัวทุกครั้งที่มาโรงพยาบาล</strong> เพื่อให้ทีมแพทย์ดูแลได้แม่นยำที่สุด
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-gold">ด้วยความปรารถนาดีจาก</div>
+      <div class="footer-org">กลุ่มงานเภสัชกรรมและคุ้มครองผู้บริโภค</div>
+      <div class="footer-hosp">โรงพยาบาลบางแก้ว</div>
+      <div class="footer-sub">Powered by GitHub &amp; Vercel • ทดสอบโดยพี่พง</div>
+    </footer>
+  </main>
+
+  <script>
+    let currentScale = 1;
+    function adjustFont(delta) {
+      currentScale = Math.min(1.4, Math.max(0.85, +(currentScale + delta).toFixed(2)));
+      document.documentElement.style.setProperty('--font-scale', currentScale);
+    }
+    function resetFont() {
+      currentScale = 1;
+      document.documentElement.style.setProperty('--font-scale', currentScale);
+    }
+
+    function updateClock() {
+      const now = new Date();
+      const formatted = new Intl.DateTimeFormat('th-TH', {
+        dateStyle: 'full',
+        timeStyle: 'short'
+      }).format(now);
+      document.getElementById('live-clock').textContent = '🕒 ' + formatted;
+    }
+    updateClock();
+    setInterval(updateClock, 30000);
+  </script>
+</body>
 </html>
