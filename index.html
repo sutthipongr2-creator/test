@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>สวัสดี Vercel + GitHub | พี่พง — โรงพยาบาลบางแก้ว</title>
+  <title>ความรู้ยาเบาหวานอย่างปลอดภัย | พี่พง — โรงพยาบาลบางแก้ว</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -22,6 +22,10 @@
       --border: rgba(15, 118, 110, 0.14);
       --shadow: 0 18px 42px rgba(15, 41, 66, 0.08);
       --font-scale: 1;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     * {
@@ -395,6 +399,370 @@
       font-size: 0.96em;
     }
 
+    /* Quick Jump Nav */
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .quick-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      color: #ffffff;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.88em;
+      font-weight: 500;
+      padding: 8px 15px;
+      border-radius: 999px;
+      transition: background 0.18s ease, transform 0.14s ease;
+    }
+
+    .quick-link:hover {
+      background: rgba(255, 255, 255, 0.28);
+      transform: translateY(-1px);
+    }
+
+    .quick-link.primary-jump {
+      background: #fde68a;
+      border-color: #fde68a;
+      color: #0f2942;
+      font-weight: 600;
+    }
+
+    .quick-link.primary-jump:hover {
+      background: #fcd34d;
+    }
+
+    /* Medication Section */
+    .med-section {
+      margin-top: 32px;
+      margin-bottom: 30px;
+      scroll-margin-top: 20px;
+    }
+
+    .med-intro {
+      color: var(--muted);
+      font-size: 0.96em;
+      margin: -6px 4px 18px;
+    }
+
+    .med-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .med-tab {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--navy);
+      font-size: 0.92em;
+      font-weight: 600;
+      padding: 9px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(15, 41, 66, 0.05);
+      transition: all 0.18s ease;
+    }
+
+    .med-tab:hover {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .med-tab.active {
+      background: linear-gradient(135deg, var(--primary), #14b8a6);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 8px 18px rgba(15, 118, 110, 0.26);
+    }
+
+    .med-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin-bottom: 26px;
+    }
+
+    .med-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--primary);
+      border-radius: 24px;
+      padding: 26px 24px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .med-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 22px 46px rgba(15, 41, 66, 0.11);
+    }
+
+    .med-card.med-glipizide {
+      border-top-color: #d97706;
+    }
+
+    .med-card.med-pioglitazone {
+      border-top-color: #2563eb;
+    }
+
+    .med-card.is-hidden {
+      display: none;
+    }
+
+    .med-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(15, 41, 66, 0.08);
+    }
+
+    .med-title-group h3 {
+      font-size: 1.32em;
+      color: var(--navy);
+      line-height: 1.35;
+      margin-bottom: 4px;
+    }
+
+    .med-subtitle {
+      font-size: 0.9em;
+      color: var(--muted);
+    }
+
+    .med-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .timing-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.85em;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #e6f7f4;
+      color: #0d5c56;
+      border: 1px solid rgba(15, 118, 110, 0.22);
+    }
+
+    .timing-badge.warn {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: rgba(217, 119, 6, 0.3);
+    }
+
+    .timing-badge.info {
+      background: #dbeafe;
+      color: #1e40af;
+      border-color: rgba(37, 99, 235, 0.25);
+    }
+
+    .risk-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.8em;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #334155;
+    }
+
+    .risk-badge.high {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .med-mechanism {
+      background: rgba(240, 249, 247, 0.85);
+      border: 1px solid rgba(15, 118, 110, 0.14);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      font-size: 0.95em;
+      color: var(--text);
+    }
+
+    .med-columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .med-panel {
+      background: var(--surface-solid);
+      border-radius: 16px;
+      padding: 18px 20px;
+      border: 1px solid rgba(15, 41, 66, 0.08);
+    }
+
+    .med-panel.usage {
+      border-left: 4px solid var(--primary);
+    }
+
+    .med-panel.caution {
+      border-left: 4px solid #dc2626;
+      background: #fffafa;
+    }
+
+    .med-panel h4 {
+      font-family: 'Prompt', sans-serif;
+      font-size: 1.02em;
+      color: var(--navy);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .med-panel.caution h4 {
+      color: #991b1b;
+    }
+
+    .med-panel ul {
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      color: var(--text);
+      font-size: 0.95em;
+    }
+
+    .med-panel li strong {
+      color: var(--navy);
+    }
+
+    .med-panel.caution li strong {
+      color: #991b1b;
+    }
+
+    /* Comparison Table */
+    .comparison-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+      margin-bottom: 26px;
+      scroll-margin-top: 20px;
+    }
+
+    .comparison-card h3 {
+      font-size: 1.2em;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .comparison-sub {
+      font-size: 0.92em;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 16px;
+      border: 1px solid rgba(15, 118, 110, 0.16);
+      background: var(--surface-solid);
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+      font-size: 0.93em;
+    }
+
+    .compare-table th {
+      background: #0f2942;
+      color: #ffffff;
+      font-family: 'Prompt', sans-serif;
+      font-weight: 600;
+      text-align: left;
+      padding: 13px 15px;
+    }
+
+    .compare-table td {
+      padding: 13px 15px;
+      border-top: 1px solid rgba(15, 41, 66, 0.08);
+      vertical-align: top;
+      color: var(--text);
+    }
+
+    .compare-table tbody tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    .compare-drug {
+      font-family: 'Prompt', sans-serif;
+      font-weight: 600;
+      color: var(--navy);
+      white-space: nowrap;
+    }
+
+    /* Emergency Hypoglycemia Box */
+    .emergency-box {
+      background: linear-gradient(135deg, #fff7ed 0%, #fef2f2 100%);
+      border: 1px solid rgba(220, 38, 38, 0.25);
+      border-left: 6px solid #dc2626;
+      border-radius: 22px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 26px;
+      scroll-margin-top: 20px;
+    }
+
+    .emergency-box h3 {
+      font-size: 1.15em;
+      color: #991b1b;
+      margin-bottom: 10px;
+    }
+
+    .emergency-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .emergency-step {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(220, 38, 38, 0.14);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 0.94em;
+      color: var(--text);
+    }
+
+    .emergency-step strong {
+      display: block;
+      font-family: 'Prompt', sans-serif;
+      color: #991b1b;
+      margin-bottom: 4px;
+    }
+
     /* Footer */
     footer {
       text-align: center;
@@ -433,9 +801,34 @@
       color: #94a3b8;
     }
 
+    @media (max-width: 760px) {
+      .med-columns {
+        grid-template-columns: 1fr;
+      }
+
+      .med-card {
+        padding: 20px 18px;
+      }
+    }
+
     @media (max-width: 600px) {
       .hero {
         padding: 30px 22px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+
+      .topbar, .quick-nav, .video-section, .med-filter-bar {
+        display: none;
+      }
+
+      .med-card.is-hidden {
+        display: block;
       }
     }
   </style>
@@ -464,8 +857,13 @@
       </p>
       <div class="hero-meta">
         <div class="meta-chip" id="live-clock">กำลังโหลดวันเวลา...</div>
-        <div class="meta-chip">🚀 อัปเดตอัตโนมัติผ่าน GitHub</div>
+        <div class="meta-chip">💊 คู่มือยาเบาหวาน: Metformin • Glipizide • Pioglitazone</div>
       </div>
+      <nav class="quick-nav" aria-label="ทางลัดไปยังหัวข้อสำคัญ">
+        <a class="quick-link primary-jump" href="#diabetes-meds">💊 คู่มือยาเบาหวาน 3 ชนิด</a>
+        <a class="quick-link" href="#med-comparison">📋 ตารางสรุปเวลากินยา</a>
+        <a class="quick-link" href="#hypo-guide">🚨 วิธีรับมือน้ำตาลต่ำ (กฎ 15-15)</a>
+      </nav>
     </section>
 
     <section class="video-section" aria-label="วิดีโอความรู้การใช้ยาเบาหวานอย่างปลอดภัย">
@@ -530,6 +928,215 @@
       </article>
     </section>
 
+    <section class="med-section" id="diabetes-meds" aria-label="คู่มือการใช้ยาเบาหวานที่พบบ่อย">
+      <div class="section-head">
+        <h2>💊 รู้จักยาเบาหวานที่พบบ่อย: วิธีใช้และข้อควรระวัง</h2>
+        <span>สำหรับผู้ป่วยเบาหวาน ผู้สูงอายุ และผู้ดูแล</span>
+      </div>
+      <p class="med-intro">
+        ยาเบาหวานแต่ละชนิดมีเวลารับประทานและข้อควรระวังแตกต่างกัน กดเลือกชื่อยาด้านล่างเพื่ออ่านเฉพาะยาที่ท่านหรือผู้สูงอายุใช้อยู่ได้ทันที
+      </p>
+
+      <div class="med-filter-bar" role="tablist" aria-label="เลือกดูข้อมูลยาเบาหวาน">
+        <button class="med-tab active" type="button" role="tab" aria-selected="true" onclick="filterMeds('all', this)">
+          ดูยาทั้งหมด (3 ชนิด)
+        </button>
+        <button class="med-tab" type="button" role="tab" aria-selected="false" onclick="filterMeds('metformin', this)">
+          Metformin
+        </button>
+        <button class="med-tab" type="button" role="tab" aria-selected="false" onclick="filterMeds('glipizide', this)">
+          Glipizide
+        </button>
+        <button class="med-tab" type="button" role="tab" aria-selected="false" onclick="filterMeds('pioglitazone', this)">
+          Pioglitazone
+        </button>
+      </div>
+
+      <div class="med-list">
+        <!-- 1. Metformin -->
+        <article class="med-card med-metformin" data-med="metformin">
+          <div class="med-header">
+            <div class="med-title-group">
+              <h3>1. Metformin (เมทฟอร์มิน)</h3>
+              <div class="med-subtitle">กลุ่มยา Biguanide • ยาหลักมาตรฐานสำหรับผู้ป่วยเบาหวานชนิดที่ 2</div>
+            </div>
+            <div class="med-badges">
+              <span class="timing-badge">🍽️ กินพร้อมอาหาร หรือหลังอาหารทันที</span>
+              <span class="risk-badge">โอกาสน้ำตาลต่ำ: น้อย (เมื่อใช้เดี่ยว)</span>
+            </div>
+          </div>
+
+          <div class="med-mechanism">
+            <strong>ออกฤทธิ์อย่างไร:</strong> ช่วยลดการสร้างน้ำตาลจากตับ และช่วยให้ร่างกายใช้อินซูลินได้ดีขึ้น จึงช่วยคุมน้ำตาลได้ดีโดยไม่ค่อยทำให้น้ำหนักเพิ่ม
+          </div>
+
+          <div class="med-columns">
+            <div class="med-panel usage">
+              <h4>✅ วิธีใช้ยาอย่างถูกต้อง</h4>
+              <ul>
+                <li>รับประทาน <strong>พร้อมอาหาร หรือหลังอาหารทันที</strong> เพื่อช่วยลดอาการคลื่นไส้ แน่นท้อง หรือถ่ายเหลว</li>
+                <li>หากเป็นชนิดออกฤทธิ์เนิ่น (<strong>XR / ER</strong>) ให้ <strong>กลืนทั้งเม็ด ห้ามบด เคี้ยว หรือแบ่งครึ่ง</strong></li>
+                <li><strong>หากลืมกินยา:</strong> ให้กินทันทีที่นึกได้พร้อมอาหาร แต่ถ้าใกล้เวลามื้อถัดไปแล้วให้ข้ามมื้อที่ลืม <strong>ห้ามกินเพิ่มเป็น 2 เท่า</strong></li>
+                <li>ควรรับประทานต่อเนื่องสม่ำเสมอตามแพทย์สั่ง และติดตามผลเลือดตามนัด</li>
+              </ul>
+            </div>
+
+            <div class="med-panel caution">
+              <h4>⚠️ ข้อควรระวังในผู้ป่วยกลุ่มนี้</h4>
+              <ul>
+                <li><strong>ตรวจการทำงานของไตสม่ำเสมอ:</strong> ยาขับออกทางไต หากไตเสื่อมมาก (เช่น eGFR ต่ำกว่า 30) แพทย์จะพิจารณาหยุดหรือปรับยาเพื่อลดความเสี่ยงภาวะเลือดเป็นกรด (Lactic acidosis)</li>
+                <li><strong>เมื่อเจ็บป่วยเฉียบพลันหรือขาดน้ำ:</strong> หากท้องเสียรุนแรง อาเจียนมาก ไข้สูง หรือกินดื่มไม่ได้ ควรรีบปรึกษาแพทย์/เภสัชกร (อาจต้องพักยาชั่วคราว)</li>
+                <li><strong>ก่อนฉีดสีเอกซเรย์ (CT scan) หรือผ่าตัด:</strong> ต้องแจ้งแพทย์และเภสัชกรทุกครั้งว่ากำลังใช้ยานี้อยู่</li>
+                <li><strong>อาการข้างเคียงที่ควรรู้:</strong> ช่วงแรกอาจมีท้องอืด ถ่ายเหลว มักดีขึ้นเมื่อกินพร้อมอาหาร และหากใช้ต่อเนื่องหลายปีอาจทำให้วิตามินบี 12 ต่ำ ควรแจ้งแพทย์หากมีอาการชาปลายมือปลายเท้า</li>
+                <li><strong>หลีกเลี่ยงแอลกอฮอล์</strong> เพราะเพิ่มความเสี่ยงภาวะเลือดเป็นกรด</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. Glipizide -->
+        <article class="med-card med-glipizide" data-med="glipizide">
+          <div class="med-header">
+            <div class="med-title-group">
+              <h3>2. Glipizide (กลิพิไซด์)</h3>
+              <div class="med-subtitle">กลุ่มยา Sulfonylurea • ยากระตุ้นการหลั่งอินซูลิน</div>
+            </div>
+            <div class="med-badges">
+              <span class="timing-badge warn">⏰ กินก่อนอาหาร 30 นาที</span>
+              <span class="risk-badge high">⚠️ ระวังน้ำตาลในเลือดต่ำ</span>
+            </div>
+          </div>
+
+          <div class="med-mechanism">
+            <strong>ออกฤทธิ์อย่างไร:</strong> กระตุ้นตับอ่อนให้หลั่งอินซูลินเพิ่มขึ้นเพื่อลดระดับน้ำตาลในเลือดหลังมื้ออาหาร จึงต้องสัมพันธ์กับเวลารับประทานอาหารอย่างเคร่งครัด
+          </div>
+
+          <div class="med-columns">
+            <div class="med-panel usage">
+              <h4>✅ วิธีใช้ยาอย่างถูกต้อง</h4>
+              <ul>
+                <li>รับประทาน <strong>ก่อนอาหารประมาณ 30 นาที</strong> เพื่อให้ยาออกฤทธิ์พอดีกับช่วงที่อาหารย่อย</li>
+                <li><strong>ต้องรับประทานอาหารตามทุกครั้ง</strong> ห้ามกินยาแล้วงดอาหารหรือเลื่อนมื้ออาหารออกไปนาน</li>
+                <li>หากเป็นชนิดออกฤทธิ์เนิ่น (<strong>XL / GITS</strong>) ให้รับประทานพร้อมอาหารเช้าวันละ 1 ครั้ง กลืนทั้งเม็ด ห้ามบดหรือเคี้ยว</li>
+                <li><strong>หากลืมกินยาก่อนอาหาร:</strong> ถ้าเพิ่งเริ่มกินข้าวสามารถกินยาได้ทันที แต่หากลืมจนใกล้ถึงมื้อถัดไปให้ข้ามมื้อนั้น <strong>ห้ามกินเบิ้ล 2 เท่า</strong></li>
+              </ul>
+            </div>
+
+            <div class="med-panel caution">
+              <h4>⚠️ ข้อควรระวังในผู้ป่วยกลุ่มนี้</h4>
+              <ul>
+                <li><strong>เสี่ยงน้ำตาลในเลือดต่ำสูงกว่ายาอื่น:</strong> โดยเฉพาะใน <strong>ผู้สูงอายุ</strong> ผู้ที่กินข้าวไม่ตรงเวลา กินได้น้อยกว่าปกติ ออกกำลังกายหนัก หรือมีโรคไต/โรคตับร่วมด้วย</li>
+                <li><strong>สังเกตสัญญาณน้ำตาลต่ำและพกของหวานติดตัวเสมอ:</strong> หากมีอาการใจสั่น มือสั่น เหงื่อแตก หวิว เวียนหัว หน้ามืด ให้รีบแก้ไขด้วย <strong>กฎ 15-15</strong></li>
+                <li><strong>แจ้งประวัติแพ้ยากลุ่มซัลฟา (Sulfa):</strong> หากเคยแพ้ยากลุ่มซัลฟาอย่างรุนแรง ควรแจ้งแพทย์หรือเภสัชกรก่อนใช้</li>
+                <li><strong>หลีกเลี่ยงแอลกอฮอล์</strong> เพราะทำให้เสี่ยงน้ำตาลตกหนักขึ้น และยานี้อาจทำให้น้ำหนักตัวเพิ่มขึ้นได้เล็กน้อย</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. Pioglitazone -->
+        <article class="med-card med-pioglitazone" data-med="pioglitazone">
+          <div class="med-header">
+            <div class="med-title-group">
+              <h3>3. Pioglitazone (ไพโอกลิทาโซน)</h3>
+              <div class="med-subtitle">กลุ่มยา Thiazolidinedione (TZD) • ยาลดภาวะดื้อต่ออินซูลิน</div>
+            </div>
+            <div class="med-badges">
+              <span class="timing-badge info">🕒 วันละ 1 ครั้ง ก่อนหรือหลังอาหารก็ได้</span>
+              <span class="risk-badge">โอกาสน้ำตาลต่ำ: น้อย (เมื่อใช้เดี่ยว)</span>
+            </div>
+          </div>
+
+          <div class="med-mechanism">
+            <strong>ออกฤทธิ์อย่างไร:</strong> ช่วยลดภาวะดื้อต่ออินซูลิน ทำให้กล้ามเนื้อและเนื้อเยื่อนำน้ำตาลไปใช้ได้ดีขึ้น ยาจะค่อยๆ ปรับสมดุลและเห็นผลเต็มที่ในเวลาประมาณ 4–12 สัปดาห์
+          </div>
+
+          <div class="med-columns">
+            <div class="med-panel usage">
+              <h4>✅ วิธีใช้ยาอย่างถูกต้อง</h4>
+              <ul>
+                <li>รับประทาน <strong>วันละ 1 ครั้ง ในเวลาเดียวกันของทุกวัน</strong> เพื่อป้องกันการลืมกินยา</li>
+                <li>สามารถกิน <strong>ก่อนอาหารหรือหลังอาหารก็ได้</strong> (ไม่ขึ้นกับมื้ออาหาร)</li>
+                <li>รับประทานต่อเนื่องตามแผนการรักษา แม้ช่วง 1–2 สัปดาห์แรกค่าน้ำตาลยังไม่ลดลงเต็มที่</li>
+                <li><strong>หากลืมกินยา:</strong> กินทันทีที่นึกได้ภายในวันนั้น แต่หากข้ามไปวันใหม่แล้วให้กินตามปกติ <strong>ห้ามเพิ่มเป็น 2 เท่า</strong></li>
+              </ul>
+            </div>
+
+            <div class="med-panel caution">
+              <h4>⚠️ ข้อควรระวังในผู้ป่วยกลุ่มนี้</h4>
+              <ul>
+                <li><strong>ระวังภาวะบวมน้ำและหัวใจล้มเหลว:</strong> ยาอาจทำให้ร่างกายคั่งน้ำ <strong>ห้ามใช้ในผู้ป่วยหัวใจล้มเหลวรุนแรง</strong> และต้องระวังอย่างมากในผู้สูงอายุที่มีโรคหัวใจ</li>
+                <li><strong>สังเกตอาการเตือนน้ำคั่ง:</strong> หาก <strong>ขาบวม เท้าบวม น้ำหนักขึ้นเร็วผิดปกติ เหนื่อยง่าย นอนราบไม่ได้ หรือหายใจลำบาก</strong> ให้รีบไปพบแพทย์</li>
+                <li><strong>ความเสี่ยงกระดูกหักในผู้สูงอายุ:</strong> โดยเฉพาะหญิงวัยหมดประจำเดือน ยาอาจลดความหนาแน่นของกระดูกได้ ควรระวังการลื่นล้มและปรึกษาแพทย์เรื่องการดูแลกระดูก</li>
+                <li><strong>เฝ้าระวังตับ กระเพาะปัสสาวะ และสายตา:</strong> หากมีตาเหลือง ตัวเหลือง ปัสสาวะสีเข้ม ปัสสาวะเป็นเลือด/แสบขัด หรือตามัวลงผิดปกติ ควรแจ้งแพทย์ทันที (แจ้งแพทย์หากเคยมีประวัติโรคตับหรือมะเร็งกระเพาะปัสสาวะ)</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Comparison Table -->
+      <div class="comparison-card" id="med-comparison">
+        <h3>📋 ตารางสรุปเปรียบเทียบยาเบาหวานทั้ง 3 ชนิด</h3>
+        <p class="comparison-sub">ดูเทียบเวลารับประทานและจุดสำคัญที่ผู้ป่วยและผู้ดูแลควรระวังได้ในหน้าเดียว</p>
+        <div class="table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>ชื่อยา</th>
+                <th>เวลารับประทาน</th>
+                <th>โอกาสน้ำตาลต่ำ</th>
+                <th>ข้อควรระวังสำคัญในผู้ป่วยเบาหวาน / ผู้สูงอายุ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="compare-drug">Metformin</td>
+                <td>พร้อมอาหาร หรือหลังอาหารทันที</td>
+                <td>น้อย (เมื่อใช้เดี่ยว)</td>
+                <td>ตรวจค่าไตสม่ำเสมอ • ระวังเมื่อท้องเสีย/ขาดน้ำรุนแรง • แจ้งแพทย์ก่อนฉีดสีเอกซเรย์</td>
+              </tr>
+              <tr>
+                <td class="compare-drug">Glipizide</td>
+                <td>ก่อนอาหาร 30 นาที (ห้ามอดข้าว)</td>
+                <td><strong>สูง</strong></td>
+                <td>ระวังน้ำตาลตกในผู้สูงอายุหรือเมื่อกินข้าวน้อย • พกของหวานติดตัว • หลีกเลี่ยงแอลกอฮอล์</td>
+              </tr>
+              <tr>
+                <td class="compare-drug">Pioglitazone</td>
+                <td>วันละ 1 ครั้ง ก่อนหรือหลังอาหารก็ได้</td>
+                <td>น้อย (เมื่อใช้เดี่ยว)</td>
+                <td>ระวังขาบวม น้ำหนักขึ้นเร็ว หอบเหนื่อย (หัวใจล้มเหลว) • ระวังกระดูกหักและการหกล้ม</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Hypoglycemia 15-15 Emergency Box -->
+      <div class="emergency-box" id="hypo-guide">
+        <h3>🚨 วิธีรับมือเมื่อสงสัยภาวะน้ำตาลในเลือดต่ำ (กฎ 15-15)</h3>
+        <p>
+          ผู้ป่วยที่ใช้ยากลุ่มกระตุ้นอินซูลินอย่าง <strong>Glipizide</strong> หรือใช้ยาเบาหวานหลายชนิดร่วมกัน
+          ควรให้ทั้งผู้ป่วยและผู้ดูแลจดจำขั้นตอนดูแลเบื้องต้นนี้ไว้เสมอ:
+        </p>
+        <div class="emergency-grid">
+          <div class="emergency-step">
+            <strong>1. สังเกตอาการเตือน</strong>
+            มือสั่น ใจสั่น เหงื่อแตก หิวจัด เวียนหัว หน้ามืด ตาพร่า พูดไม่ชัด หรือเจาะน้ำตาลปลายนิ้วได้ต่ำกว่า 70 mg/dL
+          </div>
+          <div class="emergency-step">
+            <strong>2. กินหวาน 15 กรัม (เมื่อยังรู้ตัวดี)</strong>
+            ดื่มน้ำหวาน/น้ำผลไม้ครึ่งแก้ว (120–150 มล.) หรือน้ำผึ้ง 1 ช้อนโต๊ะ หรืออมลูกอม/น้ำตาลก้อน 3–4 เม็ด
+          </div>
+          <div class="emergency-step">
+            <strong>3. พัก 15 นาที แล้วประเมินซ้ำ</strong>
+            หากอาการยังไม่ดีขึ้นให้กินหวานซ้ำอีกครั้ง เมื่อดีขึ้นแล้วให้กินอาหารมื้อหลักหรือของว่าง • <strong>ถ้าหมดสติหรือซึมมาก ห้ามกรอกน้ำ/อาหารเข้าปาก ให้โทร 1669 หรือพาไปโรงพยาบาลทันที</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="reminder">
       <div>
         <h3>💡 คำแนะนำสำคัญเมื่อไปพบแพทย์</h3>
@@ -557,6 +1164,24 @@
     function resetFont() {
       currentScale = 1;
       document.documentElement.style.setProperty('--font-scale', currentScale);
+    }
+
+    function filterMeds(medKey, activeBtn) {
+      const cards = document.querySelectorAll('.med-card');
+      cards.forEach(function (card) {
+        if (medKey === 'all' || card.dataset.med === medKey) {
+          card.classList.remove('is-hidden');
+        } else {
+          card.classList.add('is-hidden');
+        }
+      });
+
+      const tabs = document.querySelectorAll('.med-tab');
+      tabs.forEach(function (tab) {
+        const isSelected = tab === activeBtn;
+        tab.classList.toggle('active', isSelected);
+        tab.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+      });
     }
 
     function updateClock() {
