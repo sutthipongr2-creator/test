@@ -763,6 +763,406 @@
       margin-bottom: 4px;
     }
 
+    /* Literacy Quiz Section */
+    .quiz-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--primary);
+      border-radius: 26px;
+      padding: 28px 26px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+      margin-bottom: 30px;
+      scroll-margin-top: 20px;
+    }
+
+    .quiz-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .quiz-header h2 {
+      font-size: 1.35rem;
+      color: var(--navy);
+      line-height: 1.35;
+    }
+
+    .quiz-count-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #e6f7f4;
+      color: var(--primary-dark);
+      border: 1px solid rgba(15, 118, 110, 0.24);
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .quiz-intro {
+      color: var(--muted);
+      font-size: 0.95em;
+      margin-bottom: 20px;
+    }
+
+    .quiz-respondent-box {
+      background: var(--surface-solid);
+      border: 1px solid rgba(15, 118, 110, 0.16);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .quiz-field-label {
+      display: block;
+      font-family: 'Prompt', sans-serif;
+      font-weight: 600;
+      color: var(--navy);
+      font-size: 0.98em;
+      margin-bottom: 10px;
+    }
+
+    .respondent-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .radio-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(15, 118, 110, 0.2);
+      background: #f8fcfb;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .radio-pill:hover {
+      border-color: var(--primary);
+      background: #ecfaf7;
+    }
+
+    .radio-pill input[type="radio"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .radio-pill:has(input:checked) {
+      border-color: var(--primary);
+      background: #e2f5f2;
+      color: var(--primary-dark);
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.12);
+    }
+
+    .quiz-text-input {
+      width: 100%;
+      max-width: 420px;
+      padding: 11px 15px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(15, 118, 110, 0.22);
+      background: #ffffff;
+      font-family: 'Sarabun', sans-serif;
+      font-size: 0.98em;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .quiz-text-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.12);
+    }
+
+    .quiz-questions {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .quiz-q-card {
+      background: var(--surface-solid);
+      border: 1px solid rgba(15, 41, 66, 0.1);
+      border-radius: 18px;
+      padding: 20px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .quiz-q-card.is-correct {
+      border-color: #10b981;
+      background: #f0fdf8;
+    }
+
+    .quiz-q-card.is-wrong {
+      border-color: #ef4444;
+      background: #fff8f8;
+    }
+
+    .quiz-q-title {
+      font-family: 'Prompt', sans-serif;
+      font-weight: 600;
+      font-size: 1.03em;
+      color: var(--navy);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .quiz-q-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), #14b8a6);
+      color: #ffffff;
+      font-size: 0.88em;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .quiz-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 13px;
+      border: 1.5px solid rgba(15, 41, 66, 0.12);
+      background: #ffffff;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-size: 0.96em;
+      color: var(--text);
+    }
+
+    .quiz-option:hover {
+      border-color: var(--primary);
+      background: #f2fbf9;
+    }
+
+    .quiz-option input[type="radio"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 4px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .quiz-option:has(input:checked) {
+      border-color: var(--primary);
+      background: #e6f7f4;
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .quiz-feedback {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 15px;
+      border-radius: 12px;
+      font-size: 0.93em;
+      line-height: 1.6;
+    }
+
+    .quiz-feedback.show {
+      display: block;
+    }
+
+    .quiz-feedback.correct {
+      background: #dcfce7;
+      border: 1px solid #86efac;
+      color: #14532d;
+    }
+
+    .quiz-feedback.wrong {
+      background: #fee2e2;
+      border: 1px solid #fca5a5;
+      color: #7f1d1d;
+    }
+
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .quiz-submit-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      background: linear-gradient(135deg, var(--primary), #14b8a6);
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 13px 26px;
+      border-radius: 14px;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(15, 118, 110, 0.26);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, opacity 0.16s ease;
+    }
+
+    .quiz-submit-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 26px rgba(15, 118, 110, 0.34);
+    }
+
+    .quiz-submit-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .quiz-reset-btn {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      border: 1.5px solid rgba(15, 118, 110, 0.3);
+      background: #ffffff;
+      color: var(--primary-dark);
+      font-size: 0.94rem;
+      font-weight: 600;
+      padding: 12px 20px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .quiz-reset-btn.show {
+      display: inline-flex;
+    }
+
+    .quiz-reset-btn:hover {
+      background: #e6f7f4;
+    }
+
+    .quiz-error {
+      display: none;
+      margin-bottom: 14px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+      font-weight: 600;
+      font-size: 0.94em;
+    }
+
+    .quiz-error.show {
+      display: block;
+    }
+
+    .quiz-result-box {
+      display: none;
+      margin-top: 22px;
+      padding: 24px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #ecfdf5 0%, #f0f9ff 100%);
+      border: 2px solid rgba(15, 118, 110, 0.28);
+      box-shadow: 0 12px 28px rgba(15, 41, 66, 0.08);
+    }
+
+    .quiz-result-box.show {
+      display: block;
+    }
+
+    .quiz-result-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .quiz-score-big {
+      font-family: 'Prompt', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      line-height: 1.2;
+    }
+
+    .quiz-level-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-family: 'Prompt', sans-serif;
+      font-weight: 600;
+      font-size: 0.98rem;
+    }
+
+    .quiz-level-pill.high {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+
+    .quiz-level-pill.mid {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+    }
+
+    .quiz-level-pill.low {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+
+    .quiz-save-status {
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 500;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(15, 118, 110, 0.16);
+      color: var(--navy);
+    }
+
+    .quiz-save-status.success {
+      background: #dcfce7;
+      border-color: #86efac;
+      color: #166534;
+    }
+
+    .quiz-save-status.error {
+      background: #fef3c7;
+      border-color: #fcd34d;
+      color: #92400e;
+    }
+
     /* Footer */
     footer {
       text-align: center;
@@ -863,6 +1263,7 @@
         <a class="quick-link primary-jump" href="#diabetes-meds">💊 คู่มือยาเบาหวาน 3 ชนิด</a>
         <a class="quick-link" href="#med-comparison">📋 ตารางสรุปเวลากินยา</a>
         <a class="quick-link" href="#hypo-guide">🚨 วิธีรับมือน้ำตาลต่ำ (กฎ 15-15)</a>
+        <a class="quick-link" href="#literacy-quiz">📝 แบบประเมินความรอบรู้ (5 ข้อ)</a>
       </nav>
     </section>
 
@@ -1147,6 +1548,206 @@
       </div>
     </section>
 
+    <!-- Diabetes Health Literacy Quiz (5 Questions) -->
+    <section class="quiz-section" id="literacy-quiz" aria-label="แบบประเมินความรอบรู้การใช้ยาเบาหวาน">
+      <div class="quiz-header">
+        <h2>📝 แบบประเมินความรอบรู้การใช้ยาเบาหวาน (5 ข้อ)</h2>
+        <span class="quiz-count-badge" id="quiz-total-count">👥 ผู้ทำแบบประเมินแล้ว: กำลังโหลด...</span>
+      </div>
+      <p class="quiz-intro">
+        ลองทดสอบความเข้าใจหลังรับชมวิดีโอและอ่านคู่มือยาเบาหวาน ใช้เวลาไม่ถึง 1 นาที พร้อมตรวจคะแนนและดูเฉลยทันทีค่ะ
+      </p>
+
+      <form id="diabetes-quiz-form" novalidate>
+        <div class="quiz-respondent-box">
+          <span class="quiz-field-label">1. กลุ่มผู้ตอบแบบประเมิน <span style="color:#dc2626;">*</span></span>
+          <div class="respondent-grid" role="radiogroup" aria-label="กลุ่มผู้ตอบแบบประเมิน">
+            <label class="radio-pill">
+              <input type="radio" name="respondentType" value="ผู้ป่วยเบาหวาน" required />
+              <span>ผู้ป่วยเบาหวาน</span>
+            </label>
+            <label class="radio-pill">
+              <input type="radio" name="respondentType" value="ผู้ดูแลผู้สูงอายุ" />
+              <span>ผู้ดูแลผู้สูงอายุ</span>
+            </label>
+            <label class="radio-pill">
+              <input type="radio" name="respondentType" value="ประชาชนทั่วไป / อสม." />
+              <span>ประชาชนทั่วไป / อสม.</span>
+            </label>
+          </div>
+
+          <label class="quiz-field-label" for="quiz-name">2. ชื่อเล่นหรือรหัส (ไม่บังคับกรอก)</label>
+          <input
+            type="text"
+            id="quiz-name"
+            name="name"
+            class="quiz-text-input"
+            placeholder="เช่น ยายสมศรี, พี่พง หรือเว้นว่างได้"
+            maxlength="60"
+          />
+        </div>
+
+        <div class="quiz-questions">
+          <!-- Q1 -->
+          <div class="quiz-q-card" id="card-q1">
+            <div class="quiz-q-title">
+              <span class="quiz-q-num">1</span>
+              <span>ยา Metformin ควรกินเวลาใดเพื่อลดอาการคลื่นไส้แน่นท้อง</span>
+            </div>
+            <div class="quiz-options">
+              <label class="quiz-option">
+                <input type="radio" name="q1" value="a" />
+                <span>ก่อนอาหาร 30 นาที ขณะท้องว่าง</span>
+              </label>
+              <label class="quiz-option">
+                <input type="radio" name="q1" value="b" />
+                <span>พร้อมอาหาร หรือหลังอาหารทันที</span>
+              </label>
+              <label class="quiz-option">
+                <input type="radio" name="q1" value="c" />
+                <span>ก่อนนอนเท่านั้น</span>
+              </label>
+              <label class="quiz-option">
+                <input type="radio" name="q1" value="d" />
+                <span>กินเฉพาะเวลาที่รู้สึกเวียนหัว</span>
+              </label>
+            </div>
+            <div class="quiz-feedback" id="fb-q1"></div>
+          </div>
+
+          <!-- Q2 -->
+          <div class="quiz-q-card" id="card-q2">
+            <div class="quiz-q-title">
+              <span class="quiz-q-num">2</span>
+              <span>หากยา Metformin เป็นชนิดออกฤทธิ์เนิ่น (XR/ER) ควรกินอย่างไร</span>
+            </div>
+            <div class="quiz-options">
+              <label class="quiz-option">
+                <input type="radio" name="q2" value="a" />
+                <span>บดละเอียดผสมน้ำเพื่อให้กลืนง่ายขึ้น</span>
+              </label>
+              <label class="quiz-option">
+                <input type="radio" name="q2" value="b" />
+                <span>เคี้ยวก่อนกลืนเพื่อให้ยาออกฤทธิ์เร็วขึ้น</span>
+              </label>
+              <label class="quiz-option">
+                <input type="radio" name="q2" value="c" />
+                <span>กลืนทั้งเม็ด ห้ามบดหรือเคี้ยว</span>
+              </label>
+              <label class="quiz-option">
+                <input type="radio" name="q2" value="d" />
+                <span>หักแบ่งครึ่งเม็ดกินเช้าและเย็น</span>
+              </label>
+            </div>
+            <div class="quiz-feedback" id="fb-q2"></div>
+          </div>
+
+          <!-- Q3 -->
+          <div class="quiz-q-card" id="card-q3">
+            <div class="quiz-q-title">
+              <span class="quiz-q-num">3</span>
+              <span>เมื่อกินยาแล้วรู้สึกอาการดีขึ้น น้ำตาลลดลงแล้ว ควรทำอย่างไร</span>
+            </div>
+            <div class="quiz-options">
+              <label class="quiz-option">
+                <input type="radio" name="q3" value="a" />
+                <span>หยุดยาได้ทันทีเพื่อพักตับและไต</span>
+              </label>
+              <label class="quiz-option">
+                <input type="radio" name="q3" value="b" />
+                <span>ลดขนาดยาลงครึ่งหนึ่งเองโดยไม่ต้องรอพบแพทย์</span>
+              </label>
+              <label class="quiz-option">
+                <input type="radio" name="q3" value="c" />
+                <span>กินยาต่อเนื่องตามนัด ห้ามหยุดหรือปรับยาเอง</span>
+              </label>
+              <label class="quiz-option">
+                <input type="radio" name="q3" value="d" />
+                <span>กินยาเฉพาะวันที่กินอาหารหวานหรือแป้งมาก</span>
+              </label>
+            </div>
+            <div class="quiz-feedback" id="fb-q3"></div>
+          </div>
+
+          <!-- Q4 -->
+          <div class="quiz-q-card" id="card-q4">
+            <div class="quiz-q-title">
+              <span class="quiz-q-num">4</span>
+              <span>อาการใดต่อไปนี้เป็นสัญญาณเตือนของภาวะน้ำตาลในเลือดต่ำ</span>
+            </div>
+            <div class="quiz-options">
+              <label class="quiz-option">
+                <input type="radio" name="q4" value="a" />
+                <span>มือสั่น ใจสั่น เหงื่อแตก หน้ามืด</span>
+              </label>
+              <label class="quiz-option">
+                <input type="radio" name="q4" value="b" />
+                <span>ผื่นคันตามผิวหนังและไอแห้ง</span>
+              </label>
+              <label class="quiz-option">
+                <input type="radio" name="q4" value="c" />
+                <span>ปวดข้อเข่าและตาแห้ง</span>
+              </label>
+              <label class="quiz-option">
+                <input type="radio" name="q4" value="d" />
+                <span>ท้องผูกและปวดหลัง</span>
+              </label>
+            </div>
+            <div class="quiz-feedback" id="fb-q4"></div>
+          </div>
+
+          <!-- Q5 -->
+          <div class="quiz-q-card" id="card-q5">
+            <div class="quiz-q-title">
+              <span class="quiz-q-num">5</span>
+              <span>เมื่อเกิดอาการน้ำตาลต่ำเบื้องต้น ควรปฏิบัติตามกฎ 15-15 อย่างไร</span>
+            </div>
+            <div class="quiz-options">
+              <label class="quiz-option">
+                <input type="radio" name="q5" value="a" />
+                <span>ดื่มน้ำเปล่า 15 แก้ว แล้วนอนพัก 15 ชั่วโมง</span>
+              </label>
+              <label class="quiz-option">
+                <input type="radio" name="q5" value="b" />
+                <span>กินยาเบาหวานเพิ่มทันทีแล้วรอ 15 นาที</span>
+              </label>
+              <label class="quiz-option">
+                <input type="radio" name="q5" value="c" />
+                <span>กินคาร์โบไฮเดรตดูดซึมเร็ว 15 กรัม แล้วรอตรวจซ้ำใน 15 นาที</span>
+              </label>
+              <label class="quiz-option">
+                <input type="radio" name="q5" value="d" />
+                <span>ออกกำลังกายเบาๆ 15 นาที แล้วค่อยกินข้าว</span>
+              </label>
+            </div>
+            <div class="quiz-feedback" id="fb-q5"></div>
+          </div>
+        </div>
+
+        <div class="quiz-error" id="quiz-error-msg" role="alert"></div>
+
+        <div class="quiz-actions">
+          <button type="submit" class="quiz-submit-btn" id="quiz-submit-btn">
+            ✅ ส่งแบบประเมินและดูผลคะแนน
+          </button>
+          <button type="button" class="quiz-reset-btn" id="quiz-reset-btn" onclick="resetQuiz()">
+            🔄 ทำแบบประเมินใหม่อีกครั้ง
+          </button>
+        </div>
+
+        <div class="quiz-result-box" id="quiz-result-box" aria-live="polite">
+          <div class="quiz-result-top">
+            <div>
+              <div style="font-size:0.9rem;color:var(--muted);font-family:'Prompt',sans-serif;">ผลคะแนนของคุณ</div>
+              <div class="quiz-score-big" id="quiz-score-text">0 / 5 คะแนน</div>
+            </div>
+            <span class="quiz-level-pill" id="quiz-level-pill">-</span>
+          </div>
+          <div class="quiz-save-status" id="quiz-save-status">กำลังส่งข้อมูลบันทึกผล...</div>
+        </div>
+      </form>
+    </section>
+
     <footer>
       <div class="footer-gold">ด้วยความปรารถนาดีจาก</div>
       <div class="footer-org">กลุ่มงานเภสัชกรรมและคุ้มครองผู้บริโภค</div>
@@ -1194,6 +1795,191 @@
     }
     updateClock();
     setInterval(updateClock, 30000);
+
+    // === Diabetes Health Literacy Quiz ===
+    const QUIZ_ENDPOINT = 'https://script.google.com/macros/s/AKfycbww51nQbdoGnNjtiNCRpwMz7L9I6vjoMx0EzBRadxGWCIYya1vqInAtVujBdd_2C7ybtg/exec';
+
+    const QUIZ_KEY = {
+      q1: {
+        answer: 'b',
+        answerText: 'พร้อมอาหาร หรือหลังอาหารทันที',
+        explanation: 'การกิน Metformin พร้อมอาหารหรือหลังอาหารทันที ช่วยลดอาการคลื่นไส้ แน่นท้อง และถ่ายเหลวได้ดีที่สุด'
+      },
+      q2: {
+        answer: 'c',
+        answerText: 'กลืนทั้งเม็ด ห้ามบดหรือเคี้ยว',
+        explanation: 'ยาชนิดออกฤทธิ์เนิ่น (XR/ER) ออกแบบให้ค่อยๆ ปลดปล่อยยาช้าๆ หากบด เคี้ยว หรือแบ่งครึ่งจะทำลายโครงสร้างยา'
+      },
+      q3: {
+        answer: 'c',
+        answerText: 'กินยาต่อเนื่องตามนัด ห้ามหยุดหรือปรับยาเอง',
+        explanation: 'ต้องกินยาต่อเนื่องตามแพทย์สั่งเพื่อคุมระดับน้ำตาลให้สม่ำเสมอ ห้ามหยุดหรือปรับขนาดยาเองแม้จะรู้สึกสบายดีแล้ว'
+      },
+      q4: {
+        answer: 'a',
+        answerText: 'มือสั่น ใจสั่น เหงื่อแตก หน้ามืด',
+        explanation: 'อาการมือสั่น ใจสั่น เหงื่อแตก หิวจัด เวียนหัว หรือหน้ามืด เป็นสัญญาณเตือนสำคัญของภาวะน้ำตาลในเลือดต่ำ'
+      },
+      q5: {
+        answer: 'c',
+        answerText: 'กินคาร์โบไฮเดรตดูดซึมเร็ว 15 กรัม แล้วรอตรวจซ้ำใน 15 นาที',
+        explanation: 'ตามกฎ 15-15 เมื่อยังรู้ตัวดีให้กินน้ำหวาน/น้ำผลไม้ครึ่งแก้ว หรือลูกอม 3–4 เม็ด (15 กรัม) แล้วพัก 15 นาทีเพื่อประเมินซ้ำ'
+      }
+    };
+
+    async function loadQuizCount() {
+      const badge = document.getElementById('quiz-total-count');
+      try {
+        const res = await fetch(QUIZ_ENDPOINT, { method: 'GET' });
+        const text = await res.text();
+        let count = null;
+        try {
+          const data = JSON.parse(text);
+          if (typeof data === 'number') {
+            count = data;
+          } else if (data && typeof data === 'object') {
+            const candidate = data.count ?? data.total ?? data.totalResponses ?? data.participants ?? data.rows;
+            if (candidate !== undefined && candidate !== null && !Number.isNaN(Number(candidate))) {
+              count = Number(candidate);
+            }
+          }
+        } catch (_) {
+          const num = parseInt(text.trim(), 10);
+          if (!Number.isNaN(num)) count = num;
+        }
+        if (count !== null) {
+          badge.textContent = '👥 ผู้ทำแบบประเมินแล้ว: ' + count.toLocaleString('th-TH') + ' คน';
+        } else {
+          badge.textContent = '👥 แบบประเมินออนไลน์ พร้อมบันทึกผล';
+        }
+      } catch (err) {
+        badge.textContent = '👥 แบบประเมินออนไลน์ พร้อมบันทึกผล';
+      }
+    }
+
+    document.getElementById('diabetes-quiz-form').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const errorBox = document.getElementById('quiz-error-msg');
+      errorBox.classList.remove('show');
+      errorBox.textContent = '';
+
+      const respondentEl = document.querySelector('input[name="respondentType"]:checked');
+      if (!respondentEl) {
+        errorBox.textContent = '⚠️ กรุณาเลือกกลุ่มผู้ตอบแบบประเมินก่อนส่งคำตอบค่ะ';
+        errorBox.classList.add('show');
+        document.getElementById('literacy-quiz').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+
+      const answers = {};
+      for (let i = 1; i <= 5; i++) {
+        const key = 'q' + i;
+        const checked = document.querySelector('input[name="' + key + '"]:checked');
+        if (!checked) {
+          errorBox.textContent = '⚠️ กรุณาตอบคำถามให้ครบทั้ง 5 ข้อ (ยังไม่ได้ตอบข้อที่ ' + i + ')';
+          errorBox.classList.add('show');
+          document.getElementById('card-' + key).scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+        answers[key] = checked.value;
+      }
+
+      let score = 0;
+      const resultFlags = {};
+      for (let i = 1; i <= 5; i++) {
+        const key = 'q' + i;
+        const item = QUIZ_KEY[key];
+        const isCorrect = answers[key] === item.answer;
+        if (isCorrect) score++;
+        resultFlags[key] = isCorrect ? 'ถูก' : 'ผิด';
+
+        const card = document.getElementById('card-' + key);
+        const fb = document.getElementById('fb-' + key);
+        card.classList.remove('is-correct', 'is-wrong');
+        card.classList.add(isCorrect ? 'is-correct' : 'is-wrong');
+        fb.classList.remove('correct', 'wrong');
+        fb.classList.add('show', isCorrect ? 'correct' : 'wrong');
+        fb.innerHTML = isCorrect
+          ? '<strong>✅ ถูกต้อง!</strong> ' + item.explanation
+          : '<strong>❌ ยังไม่ถูกต้อง</strong> • เฉลย: <strong>' + item.answerText + '</strong> — ' + item.explanation;
+      }
+
+      let level = 'ควรทบทวนเนื้อหาเพิ่มเติม';
+      let levelClass = 'low';
+      if (score >= 4) {
+        level = 'รอบรู้ดีมาก';
+        levelClass = 'high';
+      } else if (score === 3) {
+        level = 'ปานกลาง ควรทบทวนบางข้อ';
+        levelClass = 'mid';
+      }
+
+      const resultBox = document.getElementById('quiz-result-box');
+      const scoreText = document.getElementById('quiz-score-text');
+      const levelPill = document.getElementById('quiz-level-pill');
+      const saveStatus = document.getElementById('quiz-save-status');
+      const submitBtn = document.getElementById('quiz-submit-btn');
+      const resetBtn = document.getElementById('quiz-reset-btn');
+
+      scoreText.textContent = score + ' / 5 คะแนน';
+      levelPill.textContent = 'ระดับความรอบรู้: ' + level;
+      levelPill.className = 'quiz-level-pill ' + levelClass;
+      saveStatus.className = 'quiz-save-status';
+      saveStatus.textContent = '⏳ กำลังบันทึกผลแบบประเมิน...';
+      resultBox.classList.add('show');
+      resetBtn.classList.add('show');
+      resultBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+      const payload = {
+        respondentType: respondentEl.value,
+        name: (document.getElementById('quiz-name').value || '').trim(),
+        score: score,
+        total: 5,
+        level: level,
+        q1: resultFlags.q1,
+        q2: resultFlags.q2,
+        q3: resultFlags.q3,
+        q4: resultFlags.q4,
+        q5: resultFlags.q5
+      };
+
+      submitBtn.disabled = true;
+      try {
+        const res = await fetch(QUIZ_ENDPOINT, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'text/plain;charset=utf-8'
+          },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        saveStatus.className = 'quiz-save-status success';
+        saveStatus.textContent = '✅ บันทึกผลเรียบร้อยแล้ว ขอบคุณที่ร่วมประเมินความรอบรู้ด้านยาค่ะ';
+        loadQuizCount();
+      } catch (err) {
+        saveStatus.className = 'quiz-save-status error';
+        saveStatus.textContent = '⚠️ แสดงคะแนนและเฉลยเรียบร้อยแล้ว แต่ไม่สามารถเชื่อมต่อระบบบันทึกผลได้ในขณะนี้';
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    function resetQuiz() {
+      document.getElementById('diabetes-quiz-form').reset();
+      document.getElementById('quiz-error-msg').classList.remove('show');
+      document.getElementById('quiz-result-box').classList.remove('show');
+      document.getElementById('quiz-reset-btn').classList.remove('show');
+      for (let i = 1; i <= 5; i++) {
+        const card = document.getElementById('card-q' + i);
+        const fb = document.getElementById('fb-q' + i);
+        card.classList.remove('is-correct', 'is-wrong');
+        fb.classList.remove('show', 'correct', 'wrong');
+        fb.innerHTML = '';
+      }
+      document.getElementById('literacy-quiz').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    loadQuizCount();
   </script>
 </body>
 </html>
