@@ -327,6 +327,81 @@
       color: var(--navy);
     }
 
+    /* Limitations Table */
+    .limit-table-wrap {
+      overflow-x: auto;
+      border-radius: 16px;
+      border: 1px solid rgba(15, 118, 110, 0.18);
+      background: #ffffff;
+      margin: 14px 0 18px;
+    }
+
+    .limit-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+      font-size: 0.93rem;
+    }
+
+    .limit-table th {
+      background: #0f2942;
+      color: #ffffff;
+      font-family: 'Prompt', sans-serif;
+      font-weight: 600;
+      text-align: left;
+      padding: 13px 15px;
+    }
+
+    .limit-table td {
+      padding: 13px 15px;
+      border-top: 1px solid rgba(15, 41, 66, 0.08);
+      vertical-align: top;
+      color: var(--text);
+    }
+
+    .limit-table tbody tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    .free-tag {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .quota-tag {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .caution-banner {
+      background: #fff7ed;
+      border: 1px solid rgba(217, 119, 6, 0.3);
+      border-left: 5px solid #d97706;
+      border-radius: 16px;
+      padding: 16px 20px;
+      font-size: 0.94rem;
+      color: #7c2d12;
+    }
+
+    .caution-banner strong {
+      font-family: 'Prompt', sans-serif;
+      color: #9a3412;
+    }
+
     /* Footer */
     footer {
       text-align: center;
@@ -726,6 +801,62 @@
           <li>☑️ 3. เตรียมโจทย์เนื้อหาสุขภาพ (<code>prompt.txt</code>) + รูปต้นแบบตัวละคร</li>
           <li>☑️ 4. บัญชี <strong>Google Sheet + Apps Script</strong> สำหรับเก็บผลแบบประเมิน</li>
         </ul>
+      </div>
+    </section>
+
+    <!-- Section 6: Limitations & Pricing -->
+    <section class="section-card">
+      <div class="section-title">
+        <h2>⚠️ 6. ข้อจำกัดและค่าใช้จ่ายในแต่ละด้าน (ต้องจ่ายเงินไหม?)</h2>
+        <span class="pill">รู้ไว้ก่อนนำไปใช้จริง</span>
+      </div>
+      <p class="lead">
+        ข่าวดีคือ <strong>ระบบทั้งหมดนี้เริ่มต้นใช้งานได้ฟรี 0 บาท</strong> แต่แต่ละเครื่องมือจะมีขอบเขตการใช้งาน (Quota) ที่ควรรู้ไว้เพื่อวางแผนให้เหมาะกับขนาดงานค่ะ
+      </p>
+
+      <div class="limit-table-wrap">
+        <table class="limit-table">
+          <thead>
+            <tr>
+              <th>เครื่องมือ</th>
+              <th>ค่าใช้จ่าย</th>
+              <th>ใช้ฟรีได้แค่ไหน</th>
+              <th>ข้อจำกัดที่ควรรู้ &amp; ทางออก</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>GitHub</strong><br /><span style="font-size:0.84rem;color:var(--muted);">เก็บโค้ดและไฟล์</span></td>
+              <td><span class="free-tag">ฟรี 100%</span></td>
+              <td>สร้างโปรเจกต์ (Repo) ได้ไม่จำกัด ทั้งแบบสาธารณะและส่วนตัว</td>
+              <td>ไฟล์เดี่ยวไม่เกิน <strong>100 MB</strong> และไม่ควรเก็บคลิปหนักๆ หลายไฟล์ใน Repo เดียว (ถ้ามีหลายคลิปให้ฝากไว้ YouTube แล้วฝังลิงก์แทน)</td>
+            </tr>
+            <tr>
+              <td><strong>Vercel</strong><br /><span style="font-size:0.84rem;color:var(--muted);">เปิดหน้าเว็บออนไลน์</span></td>
+              <td><span class="free-tag">ฟรี (แผน Hobby)</span></td>
+              <td>แบนด์วิดท์ราว <strong>100 GB/เดือน</strong> (คลิป 14 MB ดูได้ ~7,000 ครั้ง/เดือน) • อัปเดตได้ 100 ครั้ง/วัน</td>
+              <td>แผนฟรีสำหรับงานส่วนตัว/สื่อความรู้ที่ไม่ใช่เชิงพาณิชย์ (หากเป็นระบบองค์กรเชิงพาณิชย์ แผน Pro อยู่ที่ ~$20/เดือน หรือย้ายไปใช้ <strong>GitHub Pages / Cloudflare Pages</strong> ที่ฟรีได้เช่นกัน)</td>
+            </tr>
+            <tr>
+              <td><strong>Google Sheet + Apps Script</strong><br /><span style="font-size:0.84rem;color:var(--muted);">เก็บผลแบบประเมิน</span></td>
+              <td><span class="free-tag">ฟรี 100%</span></td>
+              <td>เก็บข้อมูลได้สูงสุด 10 ล้านเซลล์/ไฟล์ และรองรับการบันทึกได้หลักหมื่นครั้งต่อวัน</td>
+              <td>อาจมีดีเลย์ 1–3 วินาทีตอนกดส่ง และไม่เหมาะกับคนกดส่งพร้อมกันหลายร้อยคนในวินาทีเดียว • <strong>ห้ามเก็บข้อมูลลับผู้ป่วย (PDPA)</strong> เช่น HN หรือเลขบัตรประชาชน</td>
+            </tr>
+            <tr>
+              <td><strong>AI เจนภาพ / เสียง / ตัดต่อ</strong><br /><span style="font-size:0.84rem;color:var(--muted);">Antigravity + FFmpeg</span></td>
+              <td><span class="quota-tag">ฟรีตามโควตา</span></td>
+              <td><code>FFmpeg</code>, <code>Python</code>, <code>gTTS</code> ใช้ฟรี 100% ในเครื่องเราเอง • AI เจนภาพใช้ได้ตามโควตาแพ็กเกจ</td>
+              <td>การเจนภาพมีโควตาต่อรอบเวลา และล็อกหน้าต้นแบบได้ ~3 คน/ภาพ • คลิปจาก FFmpeg เป็นภาพนิ่งขยับซูม-แพน (ยังไม่ขยับปากพูด)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="caution-banner">
+        <strong>🩺 ข้อควรระวังสำคัญที่สุดสำหรับงานสาธารณสุข:</strong>
+        1) <strong>ห้ามใส่รหัสผ่าน API Key หรือข้อมูลส่วนตัวผู้ป่วย</strong> ลงในโค้ดบน GitHub Public เด็ดขาด
+        2) <strong>ความถูกต้องทางการแพทย์:</strong> ต้องให้เภสัชกรหรือบุคลากรทางการแพทย์ตรวจสอบสคริปต์ คำถาม และคำแนะนำทุกครั้งก่อนเผยแพร่จริงเสมอ
       </div>
     </section>
 
