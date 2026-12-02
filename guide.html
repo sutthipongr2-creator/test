@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>วิธีทำและบทสรุปจากการเรียนรู้ | สร้างสื่อสุขภาพ AI + เว็บ + แบบประเมิน</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-top: #f0f9f7;
+      --bg-bottom: #e8f1fb;
+      --surface: rgba(255, 255, 255, 0.9);
+      --surface-solid: #ffffff;
+      --primary: #0f766e;
+      --primary-dark: #0d5c56;
+      --primary-soft: #e6f7f4;
+      --accent: #f59e0b;
+      --navy: #0f2942;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: rgba(15, 118, 110, 0.16);
+      --shadow: 0 18px 42px rgba(15, 41, 66, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Sarabun', sans-serif;
+      font-size: 17px;
+      line-height: 1.72;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 10%, rgba(20, 184, 166, 0.16), transparent 40%),
+        radial-gradient(circle at 88% 15%, rgba(59, 130, 246, 0.14), transparent 42%),
+        linear-gradient(160deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      min-height: 100vh;
+      padding: 24px 16px 52px;
+    }
+
+    h1, h2, h3, h4, button, .btn, .pill {
+      font-family: 'Prompt', sans-serif;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    /* Top Navigation */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      text-decoration: none;
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      transition: all 0.18s ease;
+    }
+
+    .btn-back {
+      background: var(--surface);
+      color: var(--navy);
+      box-shadow: 0 4px 14px rgba(15, 41, 66, 0.06);
+    }
+
+    .btn-back:hover {
+      background: var(--navy);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .btn-print {
+      background: linear-gradient(135deg, var(--primary), #14b8a6);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 8px 18px rgba(15, 118, 110, 0.24);
+    }
+
+    .btn-print:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 24px rgba(15, 118, 110, 0.32);
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0f2942 0%, #0f5f68 62%, #148078 100%);
+      color: #ffffff;
+      border-radius: 28px;
+      padding: 38px 34px;
+      box-shadow: 0 24px 50px rgba(15, 41, 66, 0.18);
+      margin-bottom: 28px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 218, 102, 0.2);
+      border: 1px solid rgba(255, 218, 102, 0.5);
+      color: #fde68a;
+      font-size: 0.86rem;
+      font-weight: 500;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.65rem, 3.4vw, 2.35rem);
+      line-height: 1.32;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 720px;
+      font-size: 1.03rem;
+    }
+
+    /* Section Card */
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px 26px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      margin-bottom: 24px;
+    }
+
+    .section-card.accent-top {
+      border-top: 5px solid var(--primary);
+    }
+
+    .section-title {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .section-title h2 {
+      font-size: 1.32rem;
+      color: var(--navy);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 5px 13px;
+      border-radius: 999px;
+    }
+
+    .lead {
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    /* Diagram Container */
+    .diagram-box {
+      background: #ffffff;
+      border: 1.5px solid rgba(15, 118, 110, 0.16);
+      border-radius: 18px;
+      padding: 16px;
+      margin: 14px 0 18px;
+      overflow-x: auto;
+    }
+
+    .diagram-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      min-width: 620px;
+    }
+
+    /* Step List */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    .step-item {
+      background: #ffffff;
+      border: 1px solid rgba(15, 41, 66, 0.1);
+      border-left: 5px solid var(--primary);
+      border-radius: 16px;
+      padding: 18px 18px;
+    }
+
+    .step-item.amber {
+      border-left-color: #d97706;
+    }
+
+    .step-item.blue {
+      border-left-color: #2563eb;
+    }
+
+    .step-badge {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .step-item.amber .step-badge {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .step-item.blue .step-badge {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .step-item h3 {
+      font-size: 1.05rem;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .step-item p, .step-item li {
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    .step-item ul {
+      padding-left: 18px;
+      margin-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    /* Lessons Grid */
+    .lessons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 16px;
+      margin-top: 10px;
+    }
+
+    .lesson-card {
+      background: #ffffff;
+      border: 1px solid rgba(15, 118, 110, 0.16);
+      border-radius: 18px;
+      padding: 20px;
+    }
+
+    .lesson-icon {
+      font-size: 1.6rem;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .lesson-card h3 {
+      font-size: 1.04rem;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .lesson-card p {
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    /* Checklist Box */
+    .checklist {
+      background: linear-gradient(135deg, #ecfdf5 0%, #f0f9ff 100%);
+      border: 1.5px solid rgba(15, 118, 110, 0.24);
+      border-radius: 18px;
+      padding: 20px 22px;
+      margin-top: 14px;
+    }
+
+    .checklist h3 {
+      color: var(--primary-dark);
+      font-size: 1.08rem;
+      margin-bottom: 10px;
+    }
+
+    .checklist ul {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 8px 18px;
+    }
+
+    .checklist li {
+      font-size: 0.95rem;
+      color: var(--navy);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 24px 18px;
+      border-radius: 22px;
+      background: rgba(15, 41, 66, 0.94);
+      color: #e2e8f0;
+      box-shadow: 0 14px 32px rgba(15, 41, 66, 0.14);
+      margin-top: 28px;
+    }
+
+    .footer-gold {
+      color: #fde68a;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.92rem;
+    }
+
+    .footer-org {
+      font-family: 'Prompt', sans-serif;
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .footer-hosp {
+      font-family: 'Prompt', sans-serif;
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: #6ee7b7;
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 28px 20px;
+      }
+      .section-card {
+        padding: 22px 18px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .topbar {
+        display: none;
+      }
+      .section-card, .hero {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="topbar">
+      <a class="btn btn-back" href="index.html">← กลับหน้าเว็บความรู้ยาเบาหวาน</a>
+      <button class="btn btn-print" type="button" onclick="window.print()">🖨️ พิมพ์คู่มือ / เซฟเป็น PDF</button>
+    </header>
+
+    <section class="hero">
+      <div class="hero-tag">📘 คู่มือถ่ายทอดองค์ความรู้ • จากการลงมือทำจริงตั้งแต่ศูนย์จนขึ้นเว็บ</div>
+      <h1>วิธีทำและบทสรุปจากการเรียนรู้:<br />สร้างสื่อวิดีโอ AI + เว็บความรู้สุขภาพ + แบบประเมินออนไลน์</h1>
+      <p>
+        สรุปขั้นตอนการทำงานแบบภาษาง่ายๆ พร้อมแผนภาพอธิบายตั้งแต่เริ่มตั้งค่าผู้ช่วย AI
+        สร้างคลิปวิดีโอพากย์ไทย นำขึ้นเว็บฟรีด้วย GitHub + Vercel ไปจนถึงเก็บผลแบบประเมินลง Google Sheet
+        เพื่อให้เพื่อนร่วมงานและทีมสาธารณสุขนำไปทำตามได้ทันที
+      </p>
+    </section>
+
+    <!-- Diagram 1: Big Picture -->
+    <section class="section-card accent-top">
+      <div class="section-title">
+        <h2>🗺️ 1. ภาพรวมทั้งหมด 6 ขั้นตอน (ทำตามนี้ได้ครบตั้งแต่ต้นจนจบ)</h2>
+        <span class="pill">เห็นภาพใหญ่ใน 1 นาที</span>
+      </div>
+      <p class="lead">
+        หัวใจสำคัญคือ <strong>“ทำงานทีละขั้นให้เป็นระบบ”</strong> โดยให้ AI ช่วยลงมือทำและเราเป็นคนตรวจคุณภาพในฐานะผู้เชี่ยวชาญด้านสุขภาพ
+      </p>
+
+      <div class="diagram-box" aria-label="แผนภาพภาพรวม 6 ขั้นตอนการสร้างสื่อสุขภาพด้วย AI">
+        <svg viewBox="0 0 920 230" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="gTeal" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0f766e" />
+              <stop offset="100%" stop-color="#14b8a6" />
+            </linearGradient>
+            <linearGradient id="gNavy" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0f2942" />
+              <stop offset="100%" stop-color="#1d4ed8" />
+            </linearGradient>
+            <linearGradient id="gAmber" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#d97706" />
+              <stop offset="100%" stop-color="#f59e0b" />
+            </linearGradient>
+            <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e" />
+            </marker>
+          </defs>
+
+          <!-- Row 1: Steps 1 -> 2 -> 3 -->
+          <rect x="18" y="18" width="265" height="82" rx="16" fill="#f0fdfa" stroke="#0f766e" stroke-width="2" />
+          <rect x="28" y="28" width="28" height="28" rx="8" fill="url(#gTeal)" />
+          <text x="42" y="47" text-anchor="middle" fill="#fff" font-family="Prompt, sans-serif" font-weight="700" font-size="14">1</text>
+          <text x="66" y="47" fill="#0f2942" font-family="Prompt, sans-serif" font-weight="700" font-size="14">ตั้งค่าผู้ช่วย AI &amp; โฟลเดอร์งาน</text>
+          <text x="32" y="71" fill="#475569" font-family="Sarabun, sans-serif" font-size="13">กำหนดตัวตน/สไตล์ใน GEMINI.md</text>
+          <text x="32" y="88" fill="#475569" font-family="Sarabun, sans-serif" font-size="13">และวางไฟล์โจทย์ + รูปต้นแบบในโฟลเดอร์</text>
+
+          <line x1="283" y1="59" x2="320" y2="59" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arrow)" />
+
+          <rect x="326" y="18" width="265" height="82" rx="16" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
+          <rect x="336" y="28" width="28" height="28" rx="8" fill="url(#gAmber)" />
+          <text x="350" y="47" text-anchor="middle" fill="#fff" font-family="Prompt, sans-serif" font-weight="700" font-size="14">2</text>
+          <text x="374" y="47" fill="#0f2942" font-family="Prompt, sans-serif" font-weight="700" font-size="14">สร้างสคริปต์ &amp; คลิปวิดีโอ AI</text>
+          <text x="340" y="71" fill="#475569" font-family="Sarabun, sans-serif" font-size="13">เจนภาพ 5 ฉาก + พากย์เสียงไทย + ซับใหญ่</text>
+          <text x="340" y="88" fill="#475569" font-family="Sarabun, sans-serif" font-size="13">ตัดต่อรวมด้วย FFmpeg พร้อมเครดิต รพ.</text>
+
+          <line x1="591" y1="59" x2="628" y2="59" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arrow)" />
+
+          <rect x="634" y="18" width="268" height="82" rx="16" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+          <rect x="644" y="28" width="28" height="28" rx="8" fill="url(#gNavy)" />
+          <text x="658" y="47" text-anchor="middle" fill="#fff" font-family="Prompt, sans-serif" font-weight="700" font-size="14">3</text>
+          <text x="682" y="47" fill="#0f2942" font-family="Prompt, sans-serif" font-weight="700" font-size="14">เชื่อมต่อ GitHub (Clone)</text>
+          <text x="648" y="71" fill="#475569" font-family="Sarabun, sans-serif" font-size="13">ติดตั้ง Git + gh แล้วล็อกอินครั้งเดียว</text>
+          <text x="648" y="88" fill="#475569" font-family="Sarabun, sans-serif" font-size="13">ดึงโปรเจกต์จาก GitHub ลงมาแก้ในเครื่อง</text>
+
+          <!-- Connector down -->
+          <path d="M 768 100 L 768 122 L 150 122 L 150 134" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-dasharray="5,4" marker-end="url(#arrow)" />
+
+          <!-- Row 2: Steps 4 -> 5 -> 6 -->
+          <rect x="18" y="138" width="265" height="80" rx="16" fill="#f0fdfa" stroke="#0f766e" stroke-width="2" />
+          <rect x="28" y="148" width="28" height="28" rx="8" fill="url(#gTeal)" />
+          <text x="42" y="167" text-anchor="middle" fill="#fff" font-family="Prompt, sans-serif" font-weight="700" font-size="14">4</text>
+          <text x="66" y="167" fill="#0f2942" font-family="Prompt, sans-serif" font-weight="700" font-size="14">ออกแบบหน้าเว็บ + ฝังคลิป</text>
+          <text x="32" y="191" fill="#475569" font-family="Sarabun, sans-serif" font-size="13">แต่ง index.html ให้อ่านง่าย ปุ่ม ก+/ก-</text>
+          <text x="32" y="208" fill="#475569" font-family="Sarabun, sans-serif" font-size="13">ใส่คลิป MP4 และคู่มือยาเบาหวาน 3 ชนิด</text>
+
+          <line x1="283" y1="178" x2="320" y2="178" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arrow)" />
+
+          <rect x="326" y="138" width="265" height="80" rx="16" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+          <rect x="336" y="148" width="28" height="28" rx="8" fill="url(#gNavy)" />
+          <text x="350" y="167" text-anchor="middle" fill="#fff" font-family="Prompt, sans-serif" font-weight="700" font-size="14">5</text>
+          <text x="374" y="167" fill="#0f2942" font-family="Prompt, sans-serif" font-weight="700" font-size="14">ส่งขึ้นเว็บจริงอัตโนมัติ</text>
+          <text x="340" y="191" fill="#475569" font-family="Sarabun, sans-serif" font-size="13">รัน git add → commit → push</text>
+          <text x="340" y="208" fill="#475569" font-family="Sarabun, sans-serif" font-size="13">Vercel อัปเดตหน้าเว็บจริงใน 30 วินาที</text>
+
+          <line x1="591" y1="178" x2="628" y2="178" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arrow)" />
+
+          <rect x="634" y="138" width="268" height="80" rx="16" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+          <rect x="644" y="148" width="28" height="28" rx="8" fill="#059669" />
+          <text x="658" y="167" text-anchor="middle" fill="#fff" font-family="Prompt, sans-serif" font-weight="700" font-size="14">6</text>
+          <text x="682" y="167" fill="#0f2942" font-family="Prompt, sans-serif" font-weight="700" font-size="14">แบบประเมิน + Google Sheet</text>
+          <text x="648" y="191" fill="#475569" font-family="Sarabun, sans-serif" font-size="13">ตรวจคะแนนและเฉลยทันทีบนหน้าเว็บ</text>
+          <text x="648" y="208" fill="#475569" font-family="Sarabun, sans-serif" font-size="13">บันทึกผลผ่าน Apps Script + โชว์ยอดผู้ตอบ</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Diagram 2: Video Pipeline -->
+    <section class="section-card">
+      <div class="section-title">
+        <h2>🎬 2. วิธีทำคลิปวิดีโอความรู้สุขภาพด้วย AI (คุมหน้าตาตัวละครให้เป๊ะ)</h2>
+        <span class="pill">ไม่ต้องตัดต่อมือเอง</span>
+      </div>
+      <p class="lead">
+        เคล็ดลับที่ทำให้คลิปออกมาดูมืออาชีพและตัวหนังสือภาษาไทยไม่เพี้ยน คือ <strong>แยกภาพ เสียง และตัวหนังสือออกจากกันก่อน</strong> แล้วค่อยให้โปรแกรม <code>FFmpeg</code> มารวมร่างเป็นไฟล์ MP4
+      </p>
+
+      <div class="diagram-box" aria-label="แผนภาพขั้นตอนการประกอบคลิปวิดีโอ AI">
+        <svg viewBox="0 0 920 210" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arrow2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e" />
+            </marker>
+          </defs>
+
+          <!-- Left 3 Ingredients -->
+          <rect x="16" y="14" width="275" height="54" rx="12" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.8" />
+          <text x="32" y="37" fill="#0f2942" font-family="Prompt, sans-serif" font-weight="600" font-size="13.5">🖼️ 1. ภาพนิ่ง 5 ฉาก + การ์ดปิดท้าย</text>
+          <text x="32" y="56" fill="#475569" font-family="Sarabun, sans-serif" font-size="12.5">ใช้รูปต้นแบบจริง (ตา ยาย หมอ เภสัชกร) ห้ามมีตัวอักษร</text>
+
+          <rect x="16" y="78" width="275" height="54" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="1.8" />
+          <text x="32" y="101" fill="#0f2942" font-family="Prompt, sans-serif" font-weight="600" font-size="13.5">🎙️ 2. เสียงพากย์ภาษาไทย (TTS)</text>
+          <text x="32" y="120" fill="#475569" font-family="Sarabun, sans-serif" font-size="12.5">สร้างไฟล์ MP3 ทีละฉาก พูดช้าชัด เว้นจังหวะสบายๆ</text>
+
+          <rect x="16" y="142" width="275" height="54" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" />
+          <text x="32" y="165" fill="#0f2942" font-family="Prompt, sans-serif" font-weight="600" font-size="13.5">🔤 3. แผ่นซับไตเติลไทยโปร่งใส</text>
+          <text x="32" y="184" fill="#475569" font-family="Sarabun, sans-serif" font-size="12.5">สร้างด้วยฟอนต์ Windows (Leelawadee) สระไม่ลอย</text>
+
+          <!-- Arrows to center -->
+          <path d="M 291 41 L 348 105" stroke="#0f766e" stroke-width="2" fill="none" marker-end="url(#arrow2)" />
+          <line x1="291" y1="105" x2="348" y2="105" stroke="#0f766e" stroke-width="2" marker-end="url(#arrow2)" />
+          <path d="M 291 169 L 348 105" stroke="#0f766e" stroke-width="2" fill="none" marker-end="url(#arrow2)" />
+
+          <!-- Center Processor -->
+          <rect x="356" y="42" width="245" height="126" rx="18" fill="#0f2942" />
+          <text x="478" y="76" text-anchor="middle" fill="#fde68a" font-family="Prompt, sans-serif" font-weight="700" font-size="15">⚙️ รวมร่างด้วย FFmpeg</text>
+          <text x="478" y="102" text-anchor="middle" fill="#e2e8f0" font-family="Sarabun, sans-serif" font-size="13">• ใส่เอฟเฟกต์ซูม-แพนละมุน</text>
+          <text x="478" y="122" text-anchor="middle" fill="#e2e8f0" font-family="Sarabun, sans-serif" font-size="13">• เชื่อมฉากด้วยเฟดนุ่มๆ</text>
+          <text x="478" y="142" text-anchor="middle" fill="#e2e8f0" font-family="Sarabun, sans-serif" font-size="13">• ตั้งค่า faststart ให้เล่นลื่นบนเว็บ</text>
+
+          <!-- Arrow to right -->
+          <line x1="601" y1="105" x2="646" y2="105" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arrow2)" />
+
+          <!-- Output -->
+          <rect x="654" y="42" width="248" height="126" rx="18" fill="#ecfdf5" stroke="#059669" stroke-width="2.5" />
+          <text x="778" y="76" text-anchor="middle" fill="#065f46" font-family="Prompt, sans-serif" font-weight="700" font-size="15">🎉 คลิป MP4 พร้อมใช้งาน</text>
+          <text x="778" y="103" text-anchor="middle" fill="#1e293b" font-family="Sarabun, sans-serif" font-size="13.5">ความละเอียด Full HD 1080p</text>
+          <text x="778" y="124" text-anchor="middle" fill="#1e293b" font-family="Sarabun, sans-serif" font-size="13.5">ขนาด ~14 MB • ยาว 59 วินาที</text>
+          <text x="778" y="147" text-anchor="middle" fill="#0f766e" font-family="Prompt, sans-serif" font-weight="600" font-size="12.5">เปิดทีวี รพ. / ส่ง LINE / ฝังเว็บได้ทันที</text>
+        </svg>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-item">
+          <span class="step-badge">ขั้นตอนย่อย A</span>
+          <h3>เตรียมโจทย์และรูปตัวละคร</h3>
+          <p>เขียนโจทย์ใส่ไฟล์ <code>prompt.txt</code> ให้ชัด (กลุ่มเป้าหมาย โทนเสียง ฉากที่ต้องการ) และวางรูปต้นแบบตัวละครในโฟลเดอร์งาน เพื่อให้ AI เจนภาพต่อเนื่องทุกฉาก</p>
+        </div>
+        <div class="step-item amber">
+          <span class="step-badge">ขั้นตอนย่อย B</span>
+          <h3>ตรวจเฟรมภาพจริงก่อนส่งมอบ</h3>
+          <p>ให้ AI เปิดตรวจภาพที่เรนเดอร์จริงทุกครั้ง เพื่อเช็กว่าหน้าตาไม่เพี้ยน ไม่มีตัวอักษรประหลาด และซับไตเติลอ่านง่ายชัดเจนบนจอมือถือ</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Diagram 3: Git Local -> GitHub -> Vercel -->
+    <section class="section-card">
+      <div class="section-title">
+        <h2>🚀 3. วงจรการอัปเดตหน้าเว็บ (แก้ในเครื่อง → ขึ้นเว็บจริงอัตโนมัติ)</h2>
+        <span class="pill">ใช้ฟรี 100%</span>
+      </div>
+      <p class="lead">
+        เปรียบเทียบให้จำง่ายๆ: <strong>เครื่องเรา (Local)</strong> คือโต๊ะทำงาน, <strong>GitHub</strong> คือตู้เก็บต้นฉบับออนไลน์ และ <strong>Vercel</strong> คือบอร์ดประชาสัมพันธ์ที่หยิบของจากตู้ไปโชว์ให้คนทั้งโลกดูอัตโนมัติ
+      </p>
+
+      <div class="diagram-box" aria-label="แผนภาพการทำงานระหว่าง Local, GitHub และ Vercel">
+        <svg viewBox="0 0 920 175" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arrow3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e" />
+            </marker>
+          </defs>
+
+          <!-- Local -->
+          <rect x="20" y="24" width="245" height="122" rx="18" fill="#f0fdfa" stroke="#0f766e" stroke-width="2" />
+          <text x="142" y="54" text-anchor="middle" fill="#0f2942" font-family="Prompt, sans-serif" font-weight="700" font-size="15">💻 เครื่องคอมพิวเตอร์เรา</text>
+          <text x="142" y="76" text-anchor="middle" fill="#0f766e" font-family="Prompt, sans-serif" font-weight="600" font-size="12.5">(Local Folder)</text>
+          <text x="142" y="102" text-anchor="middle" fill="#475569" font-family="Sarabun, sans-serif" font-size="13">1. รัน git pull ดึงของล่าสุดก่อน</text>
+          <text x="142" y="122" text-anchor="middle" fill="#475569" font-family="Sarabun, sans-serif" font-size="13">2. แก้ index.html / เพิ่มคลิป MP4</text>
+
+          <!-- Arrow 1 -->
+          <line x1="265" y1="85" x2="335" y2="85" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arrow3)" />
+          <text x="300" y="64" text-anchor="middle" fill="#0d5c56" font-family="Prompt, sans-serif" font-weight="600" font-size="11.5">git add</text>
+          <text x="300" y="78" text-anchor="middle" fill="#0d5c56" font-family="Prompt, sans-serif" font-weight="600" font-size="11.5">commit &amp; push</text>
+
+          <!-- GitHub -->
+          <rect x="342" y="24" width="235" height="122" rx="18" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2" />
+          <text x="459" y="54" text-anchor="middle" fill="#0f2942" font-family="Prompt, sans-serif" font-weight="700" font-size="15">🐙 GitHub</text>
+          <text x="459" y="76" text-anchor="middle" fill="#1d4ed8" font-family="Prompt, sans-serif" font-weight="600" font-size="12.5">(ตู้เก็บโค้ดและประวัติเวอร์ชัน)</text>
+          <text x="459" y="102" text-anchor="middle" fill="#475569" font-family="Sarabun, sans-serif" font-size="13">เก็บไฟล์ทุกอย่างอย่างปลอดภัย</text>
+          <text x="459" y="122" text-anchor="middle" fill="#475569" font-family="Sarabun, sans-serif" font-size="13">ย้อนดูหรือกู้เวอร์ชันเก่าได้เสมอ</text>
+
+          <!-- Arrow 2 -->
+          <line x1="577" y1="85" x2="647" y2="85" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arrow3)" />
+          <text x="612" y="68" text-anchor="middle" fill="#0d5c56" font-family="Prompt, sans-serif" font-weight="600" font-size="11.5">Auto-Deploy</text>
+          <text x="612" y="81" text-anchor="middle" fill="#0d5c56" font-family="Sarabun, sans-serif" font-size="11">(20–30 วิ)</text>
+
+          <!-- Vercel -->
+          <rect x="654" y="24" width="246" height="122" rx="18" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+          <text x="777" y="54" text-anchor="middle" fill="#065f46" font-family="Prompt, sans-serif" font-weight="700" font-size="15">🌐 หน้าเว็บจริง (Vercel)</text>
+          <text x="777" y="76" text-anchor="middle" fill="#059669" font-family="Prompt, sans-serif" font-weight="600" font-size="12.5">(ออนไลน์ 24 ชั่วโมง)</text>
+          <text x="777" y="102" text-anchor="middle" fill="#475569" font-family="Sarabun, sans-serif" font-size="13">ผู้ป่วยและญาติเปิดดูผ่านลิงก์</text>
+          <text x="777" y="122" text-anchor="middle" fill="#475569" font-family="Sarabun, sans-serif" font-size="13">หรือสแกน QR Code ได้ทันที</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Diagram 4: Quiz -> Apps Script -> Google Sheet -->
+    <section class="section-card">
+      <div class="section-title">
+        <h2>📊 4. ระบบแบบประเมินความรอบรู้ → บันทึกผลลง Google Sheet อัตโนมัติ</h2>
+        <span class="pill">เก็บข้อมูลวิจัย / R2R ได้จริง</span>
+      </div>
+      <p class="lead">
+        ไม่ต้องเสียเงินเช่าฐานข้อมูล! เราใช้ <strong>Google Apps Script</strong> เป็นสะพานเชื่อมระหว่างหน้าเว็บกับ Google Sheet ทำให้ตรวจคะแนนให้ผู้ป่วยทันทีและเก็บสถิติได้ครบทุกข้อ
+      </p>
+
+      <div class="diagram-box" aria-label="แผนภาพการเชื่อมต่อแบบประเมินกับ Google Sheet">
+        <svg viewBox="0 0 920 165" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arrow4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e" />
+            </marker>
+          </defs>
+
+          <rect x="20" y="22" width="250" height="118" rx="18" fill="#f0fdfa" stroke="#0f766e" stroke-width="2" />
+          <text x="145" y="52" text-anchor="middle" fill="#0f2942" font-family="Prompt, sans-serif" font-weight="700" font-size="14.5">📝 ผู้ป่วย / อสม. ทำแบบประเมิน</text>
+          <text x="145" y="78" text-anchor="middle" fill="#475569" font-family="Sarabun, sans-serif" font-size="13">เลือกกลุ่มผู้ตอบ + ตอบคำถาม 5 ข้อ</text>
+          <text x="145" y="98" text-anchor="middle" fill="#475569" font-family="Sarabun, sans-serif" font-size="13">ระบบตรวจคะแนนและแสดงเฉลยทันที</text>
+          <text x="145" y="118" text-anchor="middle" fill="#0f766e" font-family="Prompt, sans-serif" font-weight="600" font-size="12">ใช้ภาษาชาวบ้านเข้าใจง่าย</text>
+
+          <!-- Two-way arrows -->
+          <line x1="270" y1="64" x2="345" y2="64" stroke="#0f766e" stroke-width="2.2" marker-end="url(#arrow4)" />
+          <text x="307" y="54" text-anchor="middle" fill="#0d5c56" font-family="Prompt, sans-serif" font-weight="600" font-size="11">POST (text/plain)</text>
+
+          <line x1="345" y1="102" x2="270" y2="102" stroke="#2563eb" stroke-width="2.2" stroke-dasharray="5,4" marker-end="url(#arrow4)" />
+          <text x="307" y="121" text-anchor="middle" fill="#1e40af" font-family="Prompt, sans-serif" font-weight="600" font-size="11">GET (ยอดผู้ตอบ)</text>
+
+          <rect x="352" y="22" width="235" height="118" rx="18" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
+          <text x="469" y="52" text-anchor="middle" fill="#0f2942" font-family="Prompt, sans-serif" font-weight="700" font-size="14.5">🔗 Google Apps Script</text>
+          <text x="469" y="78" text-anchor="middle" fill="#475569" font-family="Sarabun, sans-serif" font-size="13">Web App รับข้อมูล JSON</text>
+          <text x="469" y="98" text-anchor="middle" fill="#475569" font-family="Sarabun, sans-serif" font-size="13">ส่งแบบ text/plain เพื่อไม่ติด CORS</text>
+          <text x="469" y="118" text-anchor="middle" fill="#92400e" font-family="Prompt, sans-serif" font-weight="600" font-size="12">เชื่อมฟรี ไม่ต้องมีเซิร์ฟเวอร์</text>
+
+          <line x1="587" y1="81" x2="652" y2="81" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arrow4)" />
+
+          <rect x="660" y="22" width="240" height="118" rx="18" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+          <text x="780" y="52" text-anchor="middle" fill="#065f46" font-family="Prompt, sans-serif" font-weight="700" font-size="14.5">📗 Google Sheet</text>
+          <text x="780" y="78" text-anchor="middle" fill="#475569" font-family="Sarabun, sans-serif" font-size="13">เก็บข้อมูลรายคนอัตโนมัติ:</text>
+          <text x="780" y="98" text-anchor="middle" fill="#475569" font-family="Sarabun, sans-serif" font-size="12.5">กลุ่มผู้ตอบ • ชื่อ • คะแนน • ระดับ</text>
+          <text x="780" y="118" text-anchor="middle" fill="#059669" font-family="Prompt, sans-serif" font-weight="600" font-size="12">ผลถูก/ผิดรายข้อ (q1–q5) นำไปวิเคราะห์ต่อได้</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Lessons Learned -->
+    <section class="section-card accent-top">
+      <div class="section-title">
+        <h2>💡 5. บทสรุปบทเรียนสำคัญจากการลงมือทำจริง (เอาไปสอนต่อได้ทันที)</h2>
+        <span class="pill">Key Takeaways</span>
+      </div>
+      <p class="lead">
+        ข้อค้นพบและเคล็ดลับที่เราเจอจริงระหว่างทำโปรเจกต์นี้ ถ้าบอกคนรุ่นใหม่ก่อนเริ่มทำ จะประหยัดเวลาไปได้เยอะมากค่ะ:
+      </p>
+
+      <div class="lessons-grid">
+        <article class="lesson-card">
+          <span class="lesson-icon">🤖</span>
+          <h3>1. สอน AI ให้รู้จักสไตล์เราก่อน</h3>
+          <p>
+            ตั้งกฎการทำงานและน้ำเสียงไว้ในไฟล์ <code>GEMINI.md</code> แบบ Global ครั้งเดียว
+            ทำให้ทุกครั้งที่เปิดงานใหม่ AI จะเข้าใจบทบาทและทำงานได้ตรงใจทันที ไม่ต้องสั่งซ้ำ
+          </p>
+        </article>
+
+        <article class="lesson-card">
+          <span class="lesson-icon">🗣️</span>
+          <h3>2. แปลงศัพท์แพทย์เป็น “ภาษาชาวบ้าน”</h3>
+          <p>
+            AI อาจใช้คำวิชาการอย่าง <em>“คาร์โบไฮเดรตดูดซึมเร็ว”</em> บทบาทสำคัญของบุคลากรสาธารณสุขคือตรวจและปรับให้เป็นคำที่ชาวบ้านนึกออกทันที เช่น <em>“น้ำหวานครึ่งแก้ว หรืออมลูกอม 3–4 เม็ด”</em>
+          </p>
+        </article>
+
+        <article class="lesson-card">
+          <span class="lesson-icon">👵</span>
+          <h3>3. ออกแบบโดยคิดถึง “ผู้สูงอายุ” เสมอ</h3>
+          <p>
+            ตัวอักษรต้องใหญ่ สีตัดกันชัด มีปุ่มปรับขนาดตัวอักษร <code>ก+ / ก-</code>,
+            คลิปพูดช้าพอดีไม่รีบเร่ง (48–59 วินาที) และไม่ยัดตัวหนังสือเยอะเกินไปในหน้าเดียว
+          </p>
+        </article>
+
+        <article class="lesson-card">
+          <span class="lesson-icon">🎨</span>
+          <h3>4. แยกซับไทยออกจากภาพ AI</h3>
+          <p>
+            ตอนสั่ง AI เจนภาพให้ระบุเสมอว่า <strong>“ห้ามมีตัวอักษรในภาพ”</strong> แล้วค่อยสร้างแผ่นซับไทยแยกด้วยฟอนต์มาตรฐาน จะได้ตัวอักษรคมชัด สระและวรรณยุกต์ไม่เพี้ยน 100%
+          </p>
+        </article>
+
+        <article class="lesson-card">
+          <span class="lesson-icon">🔄</span>
+          <h3>5. จำสูตรทองคำ: Pull ก่อนแก้เสมอ</h3>
+          <p>
+            ทุกครั้งที่จะเริ่มแก้เว็บในเครื่อง ให้รัน <code>git pull</code> ดึงเวอร์ชันล่าสุดจาก GitHub ลงมาก่อนเสมอ จะได้ไม่ทับงานที่เพิ่งแก้ไว้บนเว็บหรือจากเครื่องอื่น
+          </p>
+        </article>
+
+        <article class="lesson-card">
+          <span class="lesson-icon">✅</span>
+          <h3>6. ทดลองกดใช้งานจริงทุกจุด</h3>
+          <p>
+            เมื่ออัปขึ้น Vercel แล้ว ลองเปิดดูในมือถือ กดเล่นวิดีโอ ลองตอบแบบประเมิน และเปิดดูข้อมูลใน Google Sheet จริงๆ เพื่อมั่นใจว่าพร้อมให้ผู้ป่วยใช้งานได้ 100%
+          </p>
+        </article>
+      </div>
+
+      <div class="checklist">
+        <h3>📋 เช็กลิสต์เริ่มต้นสำหรับผู้ที่อยากลองทำตาม (เตรียมแค่ 4 อย่างนี้!)</h3>
+        <ul>
+          <li>☑️ 1. บัญชี <strong>GitHub</strong> + <strong>Vercel</strong> (สมัครฟรี ผูกกันครั้งเดียว)</li>
+          <li>☑️ 2. ติดตั้ง <strong>Git</strong> และ <strong>GitHub CLI (gh)</strong> ในเครื่อง</li>
+          <li>☑️ 3. เตรียมโจทย์เนื้อหาสุขภาพ (<code>prompt.txt</code>) + รูปต้นแบบตัวละคร</li>
+          <li>☑️ 4. บัญชี <strong>Google Sheet + Apps Script</strong> สำหรับเก็บผลแบบประเมิน</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-gold">ด้วยความปรารถนาดีและการแบ่งปันองค์ความรู้จาก</div>
+      <div class="footer-org">กลุ่มงานเภสัชกรรมและคุ้มครองผู้บริโภค</div>
+      <div class="footer-hosp">โรงพยาบาลบางแก้ว</div>
+    </footer>
+  </main>
+</body>
+</html>

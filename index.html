@@ -97,6 +97,34 @@
       100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
     }
 
+    .topbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .guide-corner-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      text-decoration: none;
+      padding: 7px 15px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--primary), #14b8a6);
+      color: #ffffff;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 6px 16px rgba(15, 118, 110, 0.24);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .guide-corner-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px rgba(15, 118, 110, 0.34);
+    }
+
     .font-controls {
       display: inline-flex;
       align-items: center;
@@ -1240,11 +1268,14 @@
         <span class="pulse-dot"></span>
         <span>ออนไลน์ผ่าน GitHub + Vercel</span>
       </div>
-      <div class="font-controls" aria-label="ปรับขนาดตัวอักษร">
-        <span>ขนาดตัวอักษร:</span>
-        <button class="font-btn" type="button" onclick="adjustFont(-0.1)">ก-</button>
-        <button class="font-btn" type="button" onclick="resetFont()">ปกติ</button>
-        <button class="font-btn" type="button" onclick="adjustFont(0.1)">ก+</button>
+      <div class="topbar-right">
+        <div class="font-controls" aria-label="ปรับขนาดตัวอักษร">
+          <span>ขนาดตัวอักษร:</span>
+          <button class="font-btn" type="button" onclick="adjustFont(-0.1)">ก-</button>
+          <button class="font-btn" type="button" onclick="resetFont()">ปกติ</button>
+          <button class="font-btn" type="button" onclick="adjustFont(0.1)">ก+</button>
+        </div>
+        <a class="guide-corner-btn" href="guide.html">📘 วิธีทำ &amp; บทสรุปการเรียนรู้</a>
       </div>
     </header>
 
